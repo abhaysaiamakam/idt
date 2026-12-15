@@ -1,0 +1,1094 @@
+{
+  "diseases": {
+    "fever": [
+      {
+        "question_id": "fever_measured",
+        "question_text": {
+          "en": "Have you measured your temperature?",
+          "kn": "ನೀವು ನಿಮ್ಮ ದೇಹದ ಉಷ್ಣತೆಯನ್ನು (ಜ್ವರವನ್ನು) ಅಳೆದಿದ್ದೀರಾ?",
+          "hi": "क्या आपने अपना तापमान (बुखार) मापा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_highest_temp",
+        "question_text": {
+          "en": "What was the highest temperature recorded?",
+          "kn": "ದಾಖಲಾದ ಗರಿಷ್ಠ ಉಷ್ಣತೆ ಎಷ್ಟಿತ್ತು?",
+          "hi": "सबसे अधिक तापमान कितना दर्ज किया गया था?"
+        },
+        "answer_type": "number",
+        "unit": { "en": "°C", "kn": "°C", "hi": "°C" },
+        "quick_options": {
+          "en": ["37.5°C", "38.5°C", "39.5°C", "40.0°C+"],
+          "kn": ["37.5°C", "38.5°C", "39.5°C", "40.0°C+"],
+          "hi": ["37.5°C", "38.5°C", "39.5°C", "40.0°C+"]
+        },
+        "depends_on": { "question_id": "fever_measured", "equals": "Yes" }
+      },
+      {
+        "question_id": "fever_pattern",
+        "question_text": {
+          "en": "Is the fever continuous or does it come and go?",
+          "kn": "ಜ್ವರ ನಿರಂತರವಾಗಿ ಇದೆಯೇ ಅಥವಾ ಬಂದು ಹೋಗುತ್ತಿದೆಯೇ?",
+          "hi": "क्या बुखार लगातार बना रहता है या आता-जाता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Continuous", "Comes and goes", "Unsure"],
+          "kn": ["ನಿರಂತರವಾಗಿದೆ", "ಬಂದು ಹೋಗುತ್ತದೆ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["लगातार", "आता-जाता है", "पता नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_chills",
+        "question_text": {
+          "en": "Do you experience chills or shivering?",
+          "kn": "ನಿಮಗೆ ಚಳಿ ಅಥವಾ ನಡುಕ ಬರುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आपको ठंड लगना या कंपकंपी महसूस होती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_rash",
+        "question_text": {
+          "en": "Do you have a skin rash?",
+          "kn": "ನಿಮ್ಮ ಚರ್ಮದ ಮೇಲೆ ದದ್ದುಗಳು ಅಥವಾ ಕಲೆಗಳು ಕಾಣಿಸಿವೆಯೇ?",
+          "hi": "क्या आपकी त्वचा पर कोई दाने या चकत्ते हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_vomiting_diarrhoea",
+        "question_text": {
+          "en": "Do you have vomiting or diarrhoea?",
+          "kn": "ನಿಮಗೆ ವಾಂತಿ ಅಥವಾ ಭೇದಿ ಇದೆಯೇ?",
+          "hi": "क्या आपको उल्टी या दस्त हो रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_jaundice",
+        "question_text": {
+          "en": "Have you noticed yellowing of your eyes or skin?",
+          "kn": "ನಿಮ್ಮ ಕಣ್ಣುಗಳು ಅಥವಾ ಚರ್ಮ ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿರುವುದನ್ನು ಗಮನಿಸಿದ್ದೀರಾ?",
+          "hi": "क्या आपने अपनी आंखों या त्वचा का पीला पड़ना देखा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_bleeding",
+        "question_text": {
+          "en": "Have you noticed bleeding from the nose, gums, vomit or stool?",
+          "kn": "ಮೂಗು, ಒಸಡು, ವಾಂತಿ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತಸ್ರಾವ ಕಾಣಿಸಿಕೊಂಡಿದೆಯೇ?",
+          "hi": "क्या नाक, मसूड़ों, उल्टी या मल से खून आया है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_urine_decrease",
+        "question_text": {
+          "en": "Have you noticed a decrease in urination?",
+          "kn": "ಮೂತ್ರ ವಿಸರ್ಜನೆ ಕಡಿಮೆಯಾಗಿರುವುದನ್ನು ಗಮನಿಸಿದ್ದೀರಾ?",
+          "hi": "क्या आपने पेशाब कम आने पर ध्यान दिया है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No", "Unsure"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["हाँ", "नहीं", "पता नहीं"]
+        }
+      },
+      {
+        "question_id": "fever_travel_mosquito",
+        "question_text": {
+          "en": "Have you recently travelled or had mosquito exposure?",
+          "kn": "ಇತ್ತೀಚೆಗೆ ಪ್ರಯಾಣ ಮಾಡಿದ್ದೀರಾ ಅಥವಾ ಸೊಳ್ಳೆ ಕಡಿತಕ್ಕೆ ಒಳಗಾಗಿದ್ದೀರಾ?",
+          "hi": "क्या आपने हाल ही में यात्रा की है या मच्छरों के संपर्क में आए हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No", "Unsure"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["हाँ", "नहीं", "पता नहीं"]
+        }
+      }
+    ],
+    "cough": [
+      {
+        "question_id": "cough_type",
+        "question_text": {
+          "en": "Is the cough dry or does mucus come out?",
+          "kn": "ಕೆಮ್ಮು ಒಣ ಕೆಮ್ಮಾಗಿದೆಯೇ ಅಥವಾ ಕಫ ಬರುತ್ತಿದೆಯೇ?",
+          "hi": "क्या खांसी सूखी है या बलगम बाहर आता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Dry", "With mucus", "Both"],
+          "kn": ["ಒಣ ಕೆಮ್ಮು", "ಕಫದೊಂದಿಗೆ", "ಎರಡೂ"],
+          "hi": ["सूखी खांसी", "बलगम के साथ", "दोनों"]
+        }
+      },
+      {
+        "question_id": "cough_mucus_colour",
+        "question_text": {
+          "en": "What colour is the mucus?",
+          "kn": "ಕಫದ ಬಣ್ಣ ಯಾವುದು?",
+          "hi": "बलगम का रंग कैसा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Clear", "White", "Yellow", "Green", "Blood-stained", "Unsure"],
+          "kn": ["ಸ್ವಚ್ಛ", "ಬಿಳಿ", "ಹಳದಿ", "ಹಸಿರು", "ರಕ್ತಮಿಶ್ರಿತ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["साफ", "सफेद", "पीला", "हरा", "खून मिला हुआ", "पता नहीं"]
+        },
+        "depends_on": { "question_id": "cough_type", "not_equals": "Dry" }
+      },
+      {
+        "question_id": "cough_blood",
+        "question_text": {
+          "en": "Have you coughed up blood?",
+          "kn": "ಕೆಮ್ಮುವಾಗ ರಕ್ತ ಬಂದಿದೆಯೇ?",
+          "hi": "क्या खांसी में खून आया है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_fever",
+        "question_text": {
+          "en": "Do you have fever?",
+          "kn": "ನಿಮಗೆ ಜ್ವರ ಇದೆಯೇ?",
+          "hi": "क्या आपको बुखार है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_wheezing",
+        "question_text": {
+          "en": "Do you experience wheezing or a whistling sound while breathing?",
+          "kn": "ಉಸಿರಾಡುವಾಗ ಸೀಟಿ ಶಬ್ದ ಅಥವಾ ಉಬ್ಬಸ ಅನುಭವವಾಗುತ್ತಿದೆಯೇ?",
+          "hi": "क्या सांस लेते समय घरघराहट या सीटी जैसी आवाज आती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_worse_night",
+        "question_text": {
+          "en": "Is your cough worse at night?",
+          "kn": "ನಿಮ್ಮ ಕೆಮ್ಮು ರಾತ್ರಿ ವೇಳೆ ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या आपकी खांसी रात में बढ़ जाती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_night_sweats_weight",
+        "question_text": {
+          "en": "Have you experienced night sweats or unexplained weight loss?",
+          "kn": "ರಾತ್ರಿ ಬೆವರು ಬರುವುದು ಅಥವಾ ಕಾರಣವಿಲ್ಲದೆ ತೂಕ ಕಡಿಮೆಯಾಗುವುದು ಇದೆಯೇ?",
+          "hi": "क्या आपको रात में पसीना आना या बिना कारण वजन कम होना महसूस हुआ है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_tb_contact",
+        "question_text": {
+          "en": "Have you been in close contact with someone diagnosed with tuberculosis?",
+          "kn": "ಕ್ಷಯರೋಗ (TB) ಇರುವವರೊಂದಿಗೆ ನೀವು ನಿಕಟ ಸಂಪರ್ಕದಲ್ಲಿದ್ದೀರಾ?",
+          "hi": "क्या आप टीबी (तपेदिक) से पीड़ित किसी व्यक्ति के करीबी संपर्क में रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No", "Unsure"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["हाँ", "नहीं", "पता नहीं"]
+        }
+      },
+      {
+        "question_id": "cough_lung_history",
+        "question_text": {
+          "en": "Do you have asthma, COPD or another lung condition?",
+          "kn": "ನಿಮಗೆ ಆಸ್ತಮಾ, ಸಿಒಪಿಡಿ ಅಥವಾ ಬೇರೆ ಶ್ವಾಸಕೋಶದ ಕಾಯಿಲೆ ಇದೆಯೇ?",
+          "hi": "क्या आपको अस्थमा, सीओपीडी या फेफड़ों की कोई अन्य समस्या है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "headache": [
+      {
+        "question_id": "headache_onset",
+        "question_text": {
+          "en": "When did the headache start?",
+          "kn": "ತಲೆನೋವು ಹೇಗೆ ಶುರುವಾಯಿತು?",
+          "hi": "सिरदर्द कैसे शुरू हुआ?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Suddenly", "Gradually"],
+          "kn": ["ಹಠಾತ್ತನೆ", "ಕ್ರಮೇಣ"],
+          "hi": ["अचानक", "धीरे-धीरे"]
+        }
+      },
+      {
+        "question_id": "headache_location",
+        "question_text": {
+          "en": "Where is the pain?",
+          "kn": "ತಲೆಯ ಯಾವ ಭಾಗದಲ್ಲಿ ನೋವು ಇದೆ?",
+          "hi": "सिर में दर्द किस हिस्से में है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Forehead", "One side", "Both sides", "Back of head", "Entire head"],
+          "kn": ["ಹಣೆ", "ಒಂದು ಬದಿ", "ಎರಡೂ ಬದಿ", "ತಲೆಯ ಹಿಂಭಾಗ", "ಸಂಪೂರ್ಣ ತಲೆ"],
+          "hi": ["माथे पर", "एक तरफ", "दोनों तरफ", "सिर के पीछे", "पूरे सिर में"]
+        }
+      },
+      {
+        "question_id": "headache_worst_ever",
+        "question_text": {
+          "en": "Is this the worst or most sudden headache you have ever experienced?",
+          "kn": "ನೀವು ಎಂದಾದರೂ ಅನುಭವಿಸಿದ ಅತ್ಯಂತ ತೀವ್ರ ಅಥವಾ ಹಠಾತ್ ತಲೆನೋವು ಇದಾಗಿದೆಯೇ?",
+          "hi": "क्या यह अब तक का सबसे तेज या अचानक होने वाला सिरदर्द है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "headache_pattern",
+        "question_text": {
+          "en": "Is the headache continuous or intermittent?",
+          "kn": "ತಲೆನೋವು ನಿರಂತರವಾಗಿದೆಯೇ ಅಥವಾ ಬಂದು ಹೋಗುತ್ತಿದೆಯೇ?",
+          "hi": "क्या सिरदर्द लगातार है या रुक-रुक कर होता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Continuous", "Comes and goes"],
+          "kn": ["ನಿರಂತರವಾಗಿದೆ", "ಬಂದು ಹೋಗುತ್ತದೆ"],
+          "hi": ["लगातार", "आता-जाता है"]
+        }
+      },
+      {
+        "question_id": "headache_light_sound",
+        "question_text": {
+          "en": "Do you have sensitivity to light or sound?",
+          "kn": "ಬೆಳಕು ಅಥವಾ ಶಬ್ದದಿಂದ ಕಿರಿಕಿರಿ/ನೋವು ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या तेज रोशनी या आवाज से परेशानी होती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "headache_fever_neck",
+        "question_text": {
+          "en": "Do you have fever or neck stiffness?",
+          "kn": "ತಲೆನೋವಿನ ಜೊತೆಗೆ ಜ್ವರ ಅಥವಾ ಕುತ್ತಿಗೆ ಗಟ್ಟಿಯಾಗುವುದು ಇದೆಯೇ?",
+          "hi": "क्या आपको बुखार या गर्दन में अकड़न है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "headache_vision",
+        "question_text": {
+          "en": "Have you experienced blurred vision or sudden loss of vision?",
+          "kn": "ದೃಷ್ಟಿ ಮಂಜಾಗುವುದು ಅಥವಾ ಹಠಾತ್ ದೃಷ್ಟಿ ಕಳೆದುಕೊಳ್ಳುವುದು ಅನುಭವಿಸಿದ್ದೀರಾ?",
+          "hi": "क्या आपको धुंधला दिखना या अचानक दिखना बंद होने की समस्या हुई है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "headache_neuro",
+        "question_text": {
+          "en": "Have you experienced weakness, numbness, facial drooping or difficulty speaking?",
+          "kn": "ದೇಹದ ದೌರ್ಬಲ್ಯ, ಮರಗಟ್ಟುವಿಕೆ, ಮುಖ ವಾಲುವುದು ಅಥವಾ ಮಾತನಾಡಲು ಕಷ್ಟವಾಗುವುದು ಇದೆಯೇ?",
+          "hi": "क्या कमजोरी, सुन्नपन, चेहरे का एक तरफ झुकना या बोलने में कठिनाई हुई है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "headache_injury",
+        "question_text": {
+          "en": "Have you recently suffered a head injury?",
+          "kn": "ಇತ್ತೀಚೆಗೆ ತಲೆಗೆ ಏನಾದರೂ ಪೆಟ್ಟು ಬಿದ್ದಿದೆಯೇ?",
+          "hi": "क्या हाल ही में आपके सिर में कोई चोट लगी है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "body_pain": [
+      {
+        "question_id": "body_pain_location",
+        "question_text": {
+          "en": "Where do you experience pain?",
+          "kn": "ದೇಹದ ಯಾವ ಭಾಗದಲ್ಲಿ ನೋವು ಇದೆ?",
+          "hi": "शरीर के किस हिस्से में दर्द है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Arms", "Legs", "Back", "Joints", "Entire body", "Other"],
+          "kn": ["ಕೈಗಳು", "ಕಾಲುಗಳು", "ಬೆನ್ನು", "ಕೀಲುಗಳು", "ಸಂಪೂರ್ಣ ದೇಹ", "ಇತರೆ"],
+          "hi": ["बाँहें", "पैर", "पीठ", "जोड़", "पूरा शरीर", "अन्य"]
+        }
+      },
+      {
+        "question_id": "body_pain_continuous",
+        "question_text": {
+          "en": "Is the pain continuous?",
+          "kn": "ನೋವು ನಿರಂತರವಾಗಿದೆಯೇ?",
+          "hi": "क्या दर्द लगातार हो रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "body_pain_movement",
+        "question_text": {
+          "en": "Does movement increase the pain?",
+          "kn": "ಚಲನೆ ಮಾಡಿದಾಗ ನೋವು ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या हिलने-डुलने से दर्द बढ़ता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "body_pain_swelling",
+        "question_text": {
+          "en": "Do you experience joint swelling?",
+          "kn": "ಕೀಲುಗಳಲ್ಲಿ ಊತ ಇದೆಯೇ?",
+          "hi": "क्या जोड़ों में सूजन है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "body_pain_fever",
+        "question_text": {
+          "en": "Do you have fever?",
+          "kn": "ನಿಮಗೆ ಜ್ವರ ಇದೆಯೇ?",
+          "hi": "क्या आपको बुखार है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "body_pain_injury",
+        "question_text": {
+          "en": "Have you experienced an injury?",
+          "kn": "ಯಾವುದಾದರೂ ಪೆಟ್ಟು ಅಥವಾ ಗಾಯವಾಗಿದೆಯೇ?",
+          "hi": "क्या आपको कोई चोट लगी है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "body_pain_dark_urine",
+        "question_text": {
+          "en": "Have you experienced dark-coloured urine?",
+          "kn": "ಗಾಢ ಬಣ್ಣದ ಮೂತ್ರ ಬರುವುದನ್ನು ಗಮನಿಸಿದ್ದೀರಾ?",
+          "hi": "क्या आपका पेशाब गहरे रंग का आ रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "difficulty_breathing": [
+      {
+        "question_id": "breathing_now",
+        "question_text": {
+          "en": "Are you experiencing difficulty breathing right now?",
+          "kn": "ಈಗ ನಿಮಗೆ ಉಸಿರಾಡಲು ತೊಂದರೆ ಆಗುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आपको अभी सांस लेने में कठिनाई हो रही है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "breathing_onset",
+        "question_text": {
+          "en": "When did the breathing difficulty start?",
+          "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ ಹೇಗೆ ಶುರುವಾಯಿತು?",
+          "hi": "सांस लेने में तकलीफ कैसे शुरू हुई?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Suddenly", "Gradually"],
+          "kn": ["ಹಠಾತ್ತನೆ", "ಕ್ರಮೇಣ"],
+          "hi": ["अचानक", "धीरे-धीरे"]
+        }
+      },
+      {
+        "question_id": "breathing_at_rest",
+        "question_text": {
+          "en": "Do you experience breathlessness while resting?",
+          "kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯುವಾಗಲೂ ಉಸಿರು ಕಟ್ಟುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आराम करते समय भी सांस फूलती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "breathing_sentence",
+        "question_text": {
+          "en": "Can you speak a complete sentence without stopping for breath?",
+          "kn": "ಉಸಿರು ತೆಗೆದುಕೊಳ್ಳಲು ನಿಲ್ಲದೆ ಪೂರ್ಣ ವಾಕ್ಯವನ್ನು ಮಾತನಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या आप बिना रुके एक पूरा वाक्य बोल पा रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "breathing_wheezing",
+        "question_text": {
+          "en": "Do you hear wheezing while breathing?",
+          "kn": "ಉಸಿರಾಡುವಾಗ ಸೀಟಿ ಶಬ್ದ ಕೇಳಿಸುತ್ತಿದೆಯೇ?",
+          "hi": "क्या सांस लेते समय घरघराहट की आवाज आती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "breathing_leg_swelling",
+        "question_text": {
+          "en": "Do you experience swelling in your legs?",
+          "kn": "ನಿಮ್ಮ ಕಾಲುಗಳಲ್ಲಿ ಊತ ಇದೆಯೇ?",
+          "hi": "क्या आपके पैरों में सूजन है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "breathing_lung_history",
+        "question_text": {
+          "en": "Do you have asthma or another lung condition?",
+          "kn": "ನಿಮಗೆ ಆಸ್ತಮಾ ಅಥವಾ ಬೇರೆ ಶ್ವಾಸಕೋಶದ ಕಾಯಿಲೆ ಇದೆಯೇ?",
+          "hi": "क्या आपको अस्थमा या फेफड़ों की कोई बीमारी है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "chest_discomfort": [
+      {
+        "question_id": "chest_now",
+        "question_text": {
+          "en": "Are you experiencing chest discomfort right now?",
+          "kn": "ಈಗ ನಿಮಗೆ ಎದೆಯಲ್ಲಿ ಅಸ್ವಸ್ಥತೆ ಅಥವಾ ನೋವು ಇದೆಯೇ?",
+          "hi": "क्या आपको अभी सीने में बेचैनी या दर्द महसूस हो रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "chest_location",
+        "question_text": {
+          "en": "Where do you experience discomfort?",
+          "kn": "ಎದೆಯ ಯಾವ ಭಾಗದಲ್ಲಿ ಅಸ್ವಸ್ಥತೆ ಇದೆ?",
+          "hi": "सीने के किस हिस्से में बेचैनी है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Centre", "Left", "Right", "Entire chest"],
+          "kn": ["ಮಧ್ಯಭಾಗ", "ಎಡಭಾಗ", "ಬಲಭಾಗ", "ಸಂಪೂರ್ಣ ಎದೆ"],
+          "hi": ["बीच में", "बाईं ओर", "दाईं ओर", "पूरे सीने में"]
+        }
+      },
+      {
+        "question_id": "chest_quality",
+        "question_text": {
+          "en": "What does the discomfort feel like?",
+          "kn": "ಅಸ್ವಸ್ಥತೆ ಹೇಗೆ ಅನಿಸುತ್ತದೆ?",
+          "hi": "यह बेचैनी कैसी महसूस होती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Pressure", "Tightness", "Burning", "Sharp pain", "Heaviness"],
+          "kn": ["ಒತ್ತಡ", "ಬಿಗಿತ", "ಉರಿ", "ಚುಚ್ಚುವ ನೋವು", "ಭಾರ"],
+          "hi": ["दबाव", "जकड़न", "जलन", "तेज चुभने वाला दर्द", "भारीपन"]
+        }
+      },
+      {
+        "question_id": "chest_radiation",
+        "question_text": {
+          "en": "Does the pain spread to your arm, jaw, shoulder or back?",
+          "kn": "ನೋವು ನಿಮ್ಮ ಕೈ, ದವಡೆ, ಭುಜ ಅಥವಾ ಬೆನ್ನಿಗೆ ಹರಡುತ್ತದೆಯೇ?",
+          "hi": "क्या दर्द आपकी बांह, जबड़े, कंधे या पीठ तक फैलता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "chest_duration_episode",
+        "question_text": {
+          "en": "How long does the discomfort last?",
+          "kn": "ಈ ಅಸ್ವಸ್ಥತೆ ಎಷ್ಟು ಸಮಯ ಇರುತ್ತದೆ?",
+          "hi": "यह बेचैनी कितनी देर तक रहती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Seconds", "Minutes", "Continuous"],
+          "kn": ["ಸೆಕೆಂಡುಗಳು", "ನಿಮಿಷಗಳು", "ನಿರಂತರವಾಗಿದೆ"],
+          "hi": ["कुछ सेकंड", "कुछ मिनट", "लगातार"]
+        }
+      },
+      {
+        "question_id": "chest_sweating",
+        "question_text": {
+          "en": "Do you experience sweating, nausea, or breathlessness?",
+          "kn": "ಬೆವರು, ಒಕರಿಕೆ ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ ಇದೆಯೇ?",
+          "hi": "क्या आपको पसीना आना, मितली या सांस फूलना भी हो रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "chest_history",
+        "question_text": {
+          "en": "Do you have a history of heart disease, diabetes or hypertension?",
+          "kn": "ನಿಮಗೆ ಹೃದಯ ಕಾಯಿಲೆ, ಮಧುಮೇಹ ಅಥವಾ ಅಧಿಕ ರಕ್ತದೊತ್ತಡ ಇದೆಯೇ?",
+          "hi": "क्या आपको हृदय रोग, मधुमेह (शुगर) या उच्च रक्तचाप (बीपी) की समस्या है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "stomach_pain": [
+      {
+        "question_id": "stomach_location",
+        "question_text": {
+          "en": "Where exactly do you experience stomach pain?",
+          "kn": "ಹೊಟ್ಟೆಯ ಯಾವ ಭಾಗದಲ್ಲಿ ನೋವು ಇದೆ?",
+          "hi": "पेट के किस हिस्से में दर्द है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Upper", "Lower", "Centre", "Left", "Right", "Entire abdomen"],
+          "kn": ["ಮೇಲ್ಭಾಗ", "ಕೆಳಭಾಗ", "ಮಧ್ಯಭಾಗ", "ಎಡಭಾಗ", "ಬಲಭಾಗ", "ಸಂಪೂರ್ಣ ಹೊಟ್ಟೆ"],
+          "hi": ["ऊपरी हिस्सा", "निचला हिस्सा", "बीच में", "बाईं ओर", "दाईं ओर", "पूरा पेट"]
+        }
+      },
+      {
+        "question_id": "stomach_onset",
+        "question_text": {
+          "en": "When did the pain start?",
+          "kn": "ಹೊಟ್ಟೆ ನೋವು ಹೇಗೆ ಶುರುವಾಯಿತು?",
+          "hi": "पेट दर्द कैसे शुरू हुआ?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Suddenly", "Gradually"],
+          "kn": ["ಹಠಾತ್ತನೆ", "ಕ್ರಮೇಣ"],
+          "hi": ["अचानक", "धीरे-धीरे"]
+        }
+      },
+      {
+        "question_id": "stomach_eating",
+        "question_text": {
+          "en": "Does eating increase the pain?",
+          "kn": "ಊಟ ಮಾಡಿದ ನಂತರ ನೋವು ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या खाना खाने से दर्द बढ़ जाता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "stomach_diarrhoea",
+        "question_text": {
+          "en": "Do you have diarrhoea or vomiting?",
+          "kn": "ನಿಮಗೆ ಭೇದಿ ಅಥವಾ ವಾಂತಿ ಇದೆಯೇ?",
+          "hi": "क्या आपको दस्त या उल्टी हो रही है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "stomach_urinating",
+        "question_text": {
+          "en": "Do you experience pain while urinating?",
+          "kn": "ಮೂತ್ರ ವಿಸರ್ಜಿಸುವಾಗ ನೋವು ಅಥವಾ ಉರಿ ಇದೆಯೇ?",
+          "hi": "क्या पेशाब करते समय दर्द या जलन होती है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "stomach_blood",
+        "question_text": {
+          "en": "Have you noticed blood in your stool or urine?",
+          "kn": "ಮಲ ಅಥವಾ ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ ಕಾಣಿಸಿಕೊಂಡಿದೆಯೇ?",
+          "hi": "क्या आपने मल या पेशाब में खून देखा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "stomach_swollen",
+        "question_text": {
+          "en": "Is your abdomen swollen?",
+          "kn": "ನಿಮ್ಮ ಹೊಟ್ಟೆ ಉಬ್ಬಿದಂತೆ ಅನಿಸುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आपका पेट फूला हुआ है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "vomiting": [
+      {
+        "question_id": "vomiting_count_24h",
+        "question_text": {
+          "en": "How many times have you vomited in the last 24 hours?",
+          "kn": "ಕಳೆದ 24 ಗಂಟೆಗಳಲ್ಲಿ ಎಷ್ಟು ಬಾರಿ ವಾಂತಿಯಾಗಿದೆ?",
+          "hi": "पिछले 24 घंटों में आपको कितनी बार उल्टी हुई है?"
+        },
+        "answer_type": "number",
+        "unit": { "en": "times", "kn": "ಬಾರಿ", "hi": "बार" },
+        "quick_options": {
+          "en": ["1–2 times", "3–5 times", "6+ times"],
+          "kn": ["1–2 ಬಾರಿ", "3–5 ಬಾರಿ", "6+ ಬಾರಿ"],
+          "hi": ["1–2 बार", "3–5 बार", "6+ बार"]
+        }
+      },
+      {
+        "question_id": "vomiting_keep_fluids",
+        "question_text": {
+          "en": "Can you keep water or fluids down?",
+          "kn": "ನೀರು ಅಥವಾ ದ್ರವ ಕುಡಿದರೆ ವಾಂತಿಯಾಗದೆ ಹೊಟ್ಟೆಯಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆಯೇ?",
+          "hi": "क्या आप पानी या तरल पदार्थ बिना उल्टी किए पी पा रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "vomiting_blood",
+        "question_text": {
+          "en": "Have you noticed blood in your vomit?",
+          "kn": "ವಾಂತಿಯಲ್ಲಿ ರಕ್ತ ಕಾಣಿಸಿಕೊಂಡಿದೆಯೇ?",
+          "hi": "क्या आपने उल्टी में खून देखा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "vomiting_green",
+        "question_text": {
+          "en": "Is your vomit green in colour?",
+          "kn": "ನಿಮ್ಮ ವಾಂತಿ ಹಸಿರು ಬಣ್ಣದಲ್ಲಿದೆಯೇ?",
+          "hi": "क्या आपकी उल्टी हरे रंग की है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No", "Unsure"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ", "ಖಚಿತವಿಲ್ಲ"],
+          "hi": ["हाँ", "नहीं", "पता नहीं"]
+        }
+      },
+      {
+        "question_id": "vomiting_dehydration",
+        "question_text": {
+          "en": "Do you experience excessive thirst, dry mouth, or reduced urination?",
+          "kn": "ವಿಪರೀತ ಬಾಯಾರಿಕೆ, ಬಾಯಿ ಒಣಗುವುದು ಅಥವಾ ಮೂತ್ರ ಕಡಿಮೆಯಾಗುವುದು ಇದೆಯೇ?",
+          "hi": "क्या आपको बहुत प्यास, मुंह सूखना या पेशाब कम आना महसूस हो रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "vomiting_new_meds",
+        "question_text": {
+          "en": "Have you recently started taking new medicines?",
+          "kn": "ಇತ್ತೀಚೆಗೆ ಯಾವುದಾದರೂ ಹೊಸ ಔಷಧಿಯನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಶುರುಮಾಡಿದ್ದೀರಾ?",
+          "hi": "क्या आपने हाल ही में कोई नई दवा शुरू की है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "dizziness": [
+      {
+        "question_id": "dizziness_type",
+        "question_text": {
+          "en": "What type of dizziness do you experience?",
+          "kn": "ನಿಮಗೆ ಯಾವ ರೀತಿಯ ತಲೆಸುತ್ತು ಅನುಭವವಾಗುತ್ತಿದೆ?",
+          "hi": "आपको किस तरह का चक्कर महसूस हो रहा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Room spinning", "Feeling faint", "Unsteady walking", "Light-headedness"],
+          "kn": ["ಕೋಣೆ ತಿರುಗಿದಂತೆ", "ಮೂರ್ಛೆ ಬರುವಂತೆ", "ನಡೆಯಲು ತೂಗಾಡುವಿಕೆ", "ತಲೆ ಹಗುರವಾದಂತೆ"],
+          "hi": ["कमरा घूमना", "बेहोशी जैसा", "चलने में लड़खड़ाहट", "सिर हल्का लगना"]
+        }
+      },
+      {
+        "question_id": "dizziness_onset",
+        "question_text": {
+          "en": "When did it start?",
+          "kn": "ಇದು ಹೇಗೆ ಶುರುವಾಯಿತು?",
+          "hi": "यह कैसे शुरू हुआ?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Suddenly", "Gradually"],
+          "kn": ["ಹಠಾತ್ತನೆ", "ಕ್ರಮೇಣ"],
+          "hi": ["अचानक", "धीरे-धीरे"]
+        }
+      },
+      {
+        "question_id": "dizziness_episode_len",
+        "question_text": {
+          "en": "How long does each episode last?",
+          "kn": "ಪ್ರತಿ ಬಾರಿ ತಲೆಸುತ್ತು ಎಷ್ಟು ಹೊತ್ತು ಇರುತ್ತದೆ?",
+          "hi": "हर बार चक्कर कितनी देर तक रहता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Seconds", "Minutes", "Hours", "Longer"],
+          "kn": ["ಸೆಕೆಂಡುಗಳು", "ನಿಮಿಷಗಳು", "ಗಂಟೆಗಳು", "ಹೆಚ್ಚು ಸಮಯ"],
+          "hi": ["कुछ सेकंड", "कुछ मिनट", "कुछ घंटे", "अधिक समय"]
+        }
+      },
+      {
+        "question_id": "dizziness_standing",
+        "question_text": {
+          "en": "Does it occur when standing up?",
+          "kn": "ಎದ್ದು ನಿಂತಾಗ ತಲೆಸುತ್ತು ಬರುತ್ತದೆಯೇ?",
+          "hi": "क्या खड़े होने पर चक्कर आता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "dizziness_head_move",
+        "question_text": {
+          "en": "Does moving your head make it worse?",
+          "kn": "ತಲೆ ತಿರುಗಿಸಿದಾಗ ಇದು ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?",
+          "hi": "क्या सिर हिलाने से चक्कर बढ़ता है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "dizziness_neuro",
+        "question_text": {
+          "en": "Do you experience blurred vision or weakness/numbness on one side?",
+          "kn": "ದೃಷ್ಟಿ ಮಂಜಾಗುವುದು ಅಥವಾ ದೇಹದ ಒಂದು ಬದಿಯಲ್ಲಿ ದೌರ್ಬಲ್ಯ/ಮರಗಟ್ಟುವಿಕೆ ಇದೆಯೇ?",
+          "hi": "क्या धुंधला दिखना या शरीर के एक हिस्से में कमजोरी/सुन्नपन है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ],
+    "weakness": [
+      {
+        "question_id": "weakness_type",
+        "question_text": {
+          "en": "What are you experiencing?",
+          "kn": "ನಿಮಗೆ ಏನು ಅನುಭವವಾಗುತ್ತಿದೆ?",
+          "hi": "आप क्या महसूस कर रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["General tiredness", "Muscle weakness", "Both"],
+          "kn": ["ಸಾಮಾನ್ಯ ಆಯಾಸ", "ಸ್ನಾಯು ದೌರ್ಬಲ್ಯ", "ಎರಡೂ"],
+          "hi": ["सामान्य थकान", "मांसपेशियों में कमजोरी", "दोनों"]
+        }
+      },
+      {
+        "question_id": "weakness_body_part",
+        "question_text": {
+          "en": "Which part of your body is affected?",
+          "kn": "ನಿಮ್ಮ ದೇಹದ ಯಾವ ಭಾಗಕ್ಕೆ ತೊಂದರೆಯಾಗಿದೆ?",
+          "hi": "आपके शरीर का कौन सा हिस्सा प्रभावित है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["One side", "Both sides", "Entire body"],
+          "kn": ["ಒಂದು ಬದಿ", "ಎರಡೂ ಬದಿ", "ಸಂಪೂರ್ಣ ದೇಹ"],
+          "hi": ["एक तरफ", "दोनों तरफ", "पूरा शरीर"]
+        }
+      },
+      {
+        "question_id": "weakness_daily_act",
+        "question_text": {
+          "en": "Can you perform your daily activities normally?",
+          "kn": "ನಿಮ್ಮ ದೈನಂದಿನ ಕೆಲಸಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आप अपने रोजमर्रा के काम सामान्य रूप से कर पा रहे हैं?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "With difficulty", "Unable"],
+          "kn": ["ಹೌದು", "ಕಷ್ಟದಿಂದ", "ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"],
+          "hi": ["हाँ", "कठिनाई से", "नहीं कर पा रहे"]
+        }
+      },
+      {
+        "question_id": "weakness_weight_appetite",
+        "question_text": {
+          "en": "Have you experienced unexplained weight loss or reduced appetite?",
+          "kn": "ಕಾರಣವಿಲ್ಲದೆ ತೂಕ ಕಡಿಮೆಯಾಗುವುದು ಅಥವಾ ಹಸಿವು ಕಡಿಮೆಯಾಗುವುದು ಇದೆಯೇ?",
+          "hi": "क्या बिना कारण वजन कम होना या भूख कम लगना महसूस हुआ है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "weakness_sleep",
+        "question_text": {
+          "en": "Are you sleeping adequately?",
+          "kn": "ನಿಮಗೆ ಸಾಕಷ್ಟು ನಿದ್ರೆ ಬರುತ್ತಿದೆಯೇ?",
+          "hi": "क्या आपको पर्याप्त नींद आ रही है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      },
+      {
+        "question_id": "weakness_pale_bleeding",
+        "question_text": {
+          "en": "Have you noticed pale skin or unusual bleeding?",
+          "kn": "ಚರ್ಮ ಬಿಳುಚಿಕೊಂಡಿರುವುದು ಅಥವಾ ಅಸಾಮಾನ್ಯ ರಕ್ತಸ್ರಾವ ಕಾಣಿಸಿಕೊಂಡಿದೆಯೇ?",
+          "hi": "क्या आपने त्वचा का पीला पड़ना या असामान्य रक्तस्राव देखा है?"
+        },
+        "answer_type": "options",
+        "quick_options": {
+          "en": ["Yes", "No"],
+          "kn": ["ಹೌದು", "ಇಲ್ಲ"],
+          "hi": ["हाँ", "नहीं"]
+        }
+      }
+    ]
+  },
+  "common_history": [
+    {
+      "question_id": "common_conditions",
+      "question_text": {
+        "en": "Do you have diabetes, hypertension, heart disease, or a lung condition?",
+        "kn": "ನಿಮಗೆ ಮಧುಮೇಹ, ಅಧಿಕ ರಕ್ತದೊತ್ತಡ, ಹೃದಯ ಕಾಯಿಲೆ ಅಥವಾ ಶ್ವಾಸಕೋಶದ ಕಾಯಿಲೆ ಇದೆಯೇ?",
+        "hi": "क्या आपको मधुमेह (शुगर), उच्च रक्तचाप (बीपी), हृदय रोग या फेफड़ों की बीमारी है?"
+      },
+      "answer_type": "options",
+      "quick_options": {
+        "en": ["None", "Diabetes", "Hypertension", "Heart disease", "Lung condition", "Unsure"],
+        "kn": ["ಯಾವುದೂ ಇಲ್ಲ", "ಮಧುಮೇಹ", "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ", "ಹೃದಯ ಕಾಯಿಲೆ", "ಶ್ವಾಸಕೋಶದ ಕಾಯಿಲೆ", "ಖಚಿತವಿಲ್ಲ"],
+        "hi": ["कोई नहीं", "मधुमेह (शुगर)", "उच्च रक्तचाप (बीपी)", "हृदय रोग", "फेफड़ों की बीमारी", "पता नहीं"]
+      }
+    },
+    {
+      "question_id": "common_regular_meds",
+      "question_text": {
+        "en": "Are you taking any regular medicines or have known allergies?",
+        "kn": "ನೀವು ನಿಯಮಿತವಾಗಿ ಯಾವುದೇ ಔಷಧಿಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದೀರಾ ಅಥವಾ ಅಲರ್ಜಿ ಇದೆಯೇ?",
+        "hi": "क्या आप कोई नियमित दवाइयां ले रहे हैं या आपको किसी चीज से एलर्जी है?"
+      },
+      "answer_type": "options",
+      "quick_options": {
+        "en": ["No", "Yes - regular medicines", "Yes - allergies", "Unsure"],
+        "kn": ["ಇಲ್ಲ", "ಹೌದು - ನಿಯಮಿತ ಔಷಧಿ", "ಹೌದು - ಅಲರ್ಜಿ", "ಖಚಿತವಿಲ್ಲ"],
+        "hi": ["नहीं", "हाँ - नियमित दवाइयां", "हाँ - एलर्जी", "पता नहीं"]
+      }
+    }
+  ]
+}

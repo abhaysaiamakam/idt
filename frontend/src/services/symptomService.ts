@@ -2,6 +2,8 @@ import {
   ReviewStatus,
   SymptomAssessInput,
   SymptomAssessmentOut,
+  SymptomInterpretInput,
+  SymptomInterpretResult,
   SymptomStatusOut,
 } from '../types/symptoms';
 import { apiRequest } from './apiClient';
@@ -20,10 +22,19 @@ export const symptomService = {
     return res.data;
   },
 
+  async interpretUtterance(payload: SymptomInterpretInput): Promise<SymptomInterpretResult> {
+    const res = await apiRequest<ApiEnvelope<SymptomInterpretResult>>('/api/symptoms/interpret', {
+      method: 'POST',
+      timeoutMs: 25000,
+      body: JSON.stringify(payload),
+    });
+    return res.data;
+  },
+
   async assessSymptoms(payload: SymptomAssessInput): Promise<SymptomAssessmentOut> {
     const res = await apiRequest<ApiEnvelope<SymptomAssessmentOut>>('/api/symptoms/assess', {
       method: 'POST',
-      timeoutMs: 12000,
+      timeoutMs: 25000,
       body: JSON.stringify(payload),
     });
     return res.data;

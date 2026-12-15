@@ -35,9 +35,13 @@ export function buildStageRobotPrompt(
       return t.voiceAssistant.stepSpokenPrompts.severity;
     case 'FOLLOWUP_PROGRESSION':
       return t.voiceAssistant.stepSpokenPrompts.progression;
+    case 'FOLLOWUP_DYNAMIC':
+      return (
+        draft.dynamicFollowUps?.[0]?.question_text || t.voiceAssistant.stepSpokenPrompts.additional
+      );
     case 'FOLLOWUP_RED_FLAG':
       return activeFollowUpKey
-        ? `${t.symptomAssessment.followUps[activeFollowUpKey]} ${t.voiceAssistant.stepSpokenPrompts.additional}`
+        ? t.symptomAssessment.followUps[activeFollowUpKey]
         : t.voiceAssistant.stepSpokenPrompts.additional;
     case 'PATIENT_MODE':
       return conv.prompts.patientMode;

@@ -3,7 +3,7 @@ import json
 from typing import List, Optional
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.logging import logger
@@ -12,6 +12,7 @@ from app.models.symptom import SymptomAssessment
 from app.models.vital import VitalReading
 from app.schemas.auth import StaffProfileOut
 from app.schemas.symptom import (
+    CareGuidancePlan,
     ClinicalRuleGovernance,
     GeminiExtractionOutput,
     GeminiProcessingResult,
@@ -21,6 +22,7 @@ from app.schemas.symptom import (
     VitalContextSnapshot,
 )
 from app.schemas.vital import ensure_utc_datetime
+from app.services.clinical_guidance_engine import build_care_guidance_plan
 from app.services.gemini_symptom_service import GeminiSymptomGateway
 from app.services.patient_service import PatientNotFoundError
 from app.services.symptom_rules_service import (
@@ -109,6 +111,12 @@ def _to_assessment_out(row: SymptomAssessment) -> SymptomAssessmentOut:
     )
 
     free_text = symptoms_blob.get("free_text_description")
+    raw_guidance = symptoms_blob.get("care_guidance_plan")
+    care_guidance_plan = (
+        CareGuidancePlan.model_validate(raw_guidance)
+        if isinstance(raw_guidance, dict)
+        else None
+    )
 
     return SymptomAssessmentOut(
         assessment_id=row.assessment_id,
@@ -135,6 +143,7 @@ def _to_assessment_out(row: SymptomAssessment) -> SymptomAssessmentOut:
         ai_assisted=row.ai_assisted,
         ai_status=row.ai_status,  # type: ignore[arg-type]
         ai_extracted=ai_extracted,
+        care_guidance_plan=care_guidance_plan,
         offline_completed=row.offline_completed,
         is_simulated_context=row.is_simulated_context,
         vital_context=vital_context,
@@ -234,6 +243,29 @@ class SymptomService:
                 f"{ai_result.extracted.plain_language_summary}"
             )
 
+        prior_visit_count = int(
+            self.db.scalar(
+                select(func.count(SymptomAssessment.id)).where(
+                    SymptomAssessment.patient_id == payload.patient_id
+                )
+            )
+            or 0
+        )
+        care_guidance_plan = build_care_guidance_plan(
+            patient_age_years=patient.age_years,
+            patient_gender=patient.gender,
+            prior_visit_count=prior_visit_count,
+            selected_categories=payload.selected_categories,
+            free_text_description=payload.free_text_description,
+            duration_code=payload.duration_code,
+            severity=payload.severity,
+            progression=payload.progression,
+            risk_category=rule_eval.risk_category,
+            vital_context=vital_context,
+            language=payload.preferred_language,
+            offline_mode=payload.offline_mode,
+        )
+
         now_utc = datetime.now(timezone.utc)
         assessment_uuid = str(uuid.uuid4())
         row = SymptomAssessment(
@@ -247,6 +279,7 @@ class SymptomService:
                 {
                     "selected_categories": payload.selected_categories,
                     "free_text_description": payload.free_text_description,
+                    "care_guidance_plan": care_guidance_plan.model_dump(),
                 },
                 ensure_ascii=False,
             ),

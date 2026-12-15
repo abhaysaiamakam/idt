@@ -354,15 +354,15 @@ export class CoordinatedSpeechSynthesisProvider implements SpeechSynthesisProvid
 
   speak(text: string, locale: VoiceLocale, callbacks?: SpeechSynthesisCallbacks): void {
     this.stop();
+    if (this.backend.isSupported()) {
+      this.activeMode = 'backend';
+      this.backend.speak(text, locale, callbacks);
+      return;
+    }
     const localMatch = this.browser.hasVoiceForLocale(locale);
     if (localMatch.available && this.browser.isSupported()) {
       this.activeMode = 'browser';
       this.browser.speak(text, locale, callbacks);
-      return;
-    }
-    if (this.backend.isSupported()) {
-      this.activeMode = 'backend';
-      this.backend.speak(text, locale, callbacks);
       return;
     }
     this.activeMode = 'browser';

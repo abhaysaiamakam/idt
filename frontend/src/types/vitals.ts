@@ -1,7 +1,7 @@
 export type MetricStatus = 'valid' | 'unavailable' | 'poor_signal' | 'error';
 export type BloodPressureStatus = 'not_available' | 'valid' | 'unavailable';
 export type SignalQuality = 'good' | 'fair' | 'poor' | 'unavailable';
-export type SensorSource = 'simulated' | 'esp32';
+export type SensorSource = 'simulated' | 'esp32' | 'manual';
 export type ConnectionStatus = 'connected' | 'disconnected' | 'paused';
 export type SensorAvailabilityState = 'available' | 'unavailable' | 'poor_signal' | 'not_integrated';
 export type SimulationScenario = 'normal' | 'poor_signal' | 'sensor_unavailable' | 'disconnected';

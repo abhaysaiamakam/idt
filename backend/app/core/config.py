@@ -53,6 +53,12 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-4-hydrogen"
     gemini_timeout_seconds: float = 8.0
 
+    # Local Open-Source LLM (Ollama) for Dynamic Clinical Guidance & Follow-Ups
+    ollama_enabled: bool = True
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:7b"
+    ollama_timeout_seconds: float = 12.0
+
     # Optional Cloud Speech Providers (Milestone 9.1 — Backend ONLY, strictly unexposed to frontend)
     azure_speech_key: Optional[str] = None
     azure_speech_region: Optional[str] = None

@@ -1,4 +1,6 @@
+import asyncio
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from html import escape
 import json
@@ -472,6 +474,57 @@ class HttpGeminiVoiceGateway:
         )
 
 
+class EdgeNeuralTTSGateway:
+    """Soft-speaking Microsoft Neural TTS via edge-tts (no API key required)."""
+
+    def is_configured(self) -> bool:
+        try:
+            import edge_tts  # noqa: F401
+            return True
+        except ImportError:
+            return False
+
+    def synthesize_speech(self, *, text: str, locale: VoiceLocale) -> SynthesizedAudioResult:
+        try:
+            import edge_tts
+        except ImportError as exc:
+            raise VoiceSynthesisUnavailableError("edge-tts is not installed.") from exc
+
+        voice = _AZURE_NEURAL_VOICES.get(locale, "en-IN-NeerjaNeural")
+
+        async def _collect_mp3() -> bytes:
+            communicate = edge_tts.Communicate(
+                text=text,
+                voice=voice,
+                rate="-8%",
+                pitch="-2Hz",
+            )
+            chunks: list[bytes] = []
+            async for chunk in communicate.stream():
+                if chunk.get("type") == "audio" and chunk.get("data"):
+                    chunks.append(chunk["data"])
+            return b"".join(chunks)
+
+        try:
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                audio_bytes = pool.submit(asyncio.run, _collect_mp3()).result(
+                    timeout=settings.speech_timeout_seconds
+                )
+        except Exception as exc:
+            logger.warning("EdgeNeuralTTS failed: %s", exc)
+            raise VoiceSynthesisUnavailableError("Edge neural TTS unavailable.") from exc
+
+        if not audio_bytes:
+            raise VoiceSynthesisUnavailableError("Edge neural TTS returned empty audio.")
+
+        return SynthesizedAudioResult(
+            audio_bytes=audio_bytes,
+            content_type="audio/mpeg",
+            provider="edge_neural_tts",
+            voice_name=voice,
+        )
+
+
 class CoordinatedVoiceGateway:
     """
     Coordinates online backend speech providers in strict priority order:
@@ -483,6 +536,7 @@ class CoordinatedVoiceGateway:
         self.azure = HttpAzureSpeechGateway()
         self.google = HttpGoogleCloudSpeechGateway()
         self.gemini = HttpGeminiVoiceGateway()
+        self.edge_tts = EdgeNeuralTTSGateway()
 
     def is_configured(self) -> bool:
         return (
@@ -492,7 +546,11 @@ class CoordinatedVoiceGateway:
         )
 
     def is_tts_configured(self) -> bool:
-        return self.azure.is_configured() or self.google.is_configured()
+        return (
+            self.azure.is_configured()
+            or self.google.is_configured()
+            or self.edge_tts.is_configured()
+        )
 
     def active_provider_name(self) -> str:
         pref = settings.preferred_speech_provider.strip().lower()
@@ -513,6 +571,8 @@ class CoordinatedVoiceGateway:
             return "azure_ai_speech"
         if self.google.is_configured():
             return "google_cloud_speech"
+        if self.edge_tts.is_configured():
+            return "edge_neural_tts"
         return "browser_speech_synthesis_only"
 
     def _ordered_stt_gateways(self) -> list[tuple[str, object]]:
@@ -550,7 +610,9 @@ class CoordinatedVoiceGateway:
     def synthesize_speech(self, *, text: str, locale: VoiceLocale) -> SynthesizedAudioResult:
         pref = settings.preferred_speech_provider.strip().lower()
         tts_order = (
-            [self.google, self.azure] if pref == "google" else [self.azure, self.google]
+            [self.google, self.azure, self.edge_tts]
+            if pref == "google"
+            else [self.azure, self.google, self.edge_tts]
         )
         last_exc: Optional[VoiceSynthesisUnavailableError] = None
         for gw in tts_order:

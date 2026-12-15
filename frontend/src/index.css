@@ -137,20 +137,42 @@ textarea:user-invalid {
   }
 }
 
-/* A4 Digital Screening Report print layout (hides chrome/navigation cleanly) */
+/* A4 Digital Screening Report print/PDF layout (hides chrome/browser URLs cleanly) */
 @page {
   size: A4;
-  margin: 14mm;
+  margin: 14mm 14mm 16mm 14mm;
+  @top-left {
+    content: "";
+  }
+  @top-right {
+    content: "";
+  }
+  @bottom-left {
+    content: "AarogyaPod Preliminary Screening Report (NOT_CLINICALLY_VALIDATED)";
+    font-size: 8pt;
+    color: #475569;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 8pt;
+    color: #475569;
+  }
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+    font-size: 10pt !important;
   }
 
   .print-hidden,
-  header,
+  header:not(.pdf-header),
   nav[aria-label="Kiosk workflow"],
   footer {
     display: none !important;
@@ -160,6 +182,28 @@ textarea:user-invalid {
     max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  .pdf-document {
+    display: block !important;
+  }
+
+  .pdf-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
   }
 
   .report-print-card {

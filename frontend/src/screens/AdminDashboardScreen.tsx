@@ -22,6 +22,7 @@ import { adminService } from '../services/adminService';
 import { ApiClientError } from '../services/apiClient';
 import { StaffSymptomReviewPanel } from '../components/symptoms/StaffSymptomReviewPanel';
 import { StaffKioskSetupPanel } from '../components/staff/StaffKioskSetupPanel';
+import { PublicHealthOpsPanel } from '../components/admin/PublicHealthOpsPanel';
 import { PatientHealthRecordScreen } from './PatientHealthRecordScreen';
 import {
   AdminOverviewData,
@@ -550,6 +551,9 @@ export const AdminDashboardScreen: React.FC = () => {
                 setActiveScreen('welcome');
               }}
             />
+            {adminService.getStoredToken() && (
+              <PublicHealthOpsPanel token={adminService.getStoredToken()!} />
+            )}
             <StaffSymptomReviewPanel />
             <PatientHealthRecordScreen staffRole={staff.role} />
           </div>

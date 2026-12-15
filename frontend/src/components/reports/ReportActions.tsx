@@ -78,11 +78,20 @@ body { font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.45; ma
     );
   };
 
+  const handlePrintOrSavePdf = () => {
+    const prevTitle = document.title;
+    document.title = `${report.report_code} — AarogyaPod Screening Report`;
+    window.print();
+    window.setTimeout(() => {
+      document.title = prevTitle;
+    }, 500);
+  };
+
   return (
     <div className="print-hidden flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
       <button
         type="button"
-        onClick={() => window.print()}
+        onClick={handlePrintOrSavePdf}
         className="kiosk-touch-target inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800"
       >
         <Printer className="h-4 w-4" aria-hidden="true" />

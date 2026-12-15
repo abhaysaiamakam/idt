@@ -60,6 +60,50 @@ export const vitalsService = {
     return res.data;
   },
 
+  async saveManualVitals(input: {
+    patientId: string;
+    heartRate: number | null;
+    spo2: number | null;
+    temperatureCelsius: number | null;
+    systolicBp: number | null;
+    diastolicBp: number | null;
+  }): Promise<VitalReadingPacket> {
+    const hasBp = input.systolicBp !== null && input.diastolicBp !== null;
+    const res = await apiRequest<ApiEnvelope<VitalReadingPacket>>('/api/vitals', {
+      method: 'POST',
+      body: JSON.stringify({
+        patient_id: input.patientId,
+        device_id: 'MANUAL_KIOSK_ENTRY',
+        source: 'manual',
+        measured_at: new Date().toISOString(),
+        heart_rate: {
+          value: input.heartRate,
+          unit: 'bpm',
+          status: input.heartRate !== null ? 'valid' : 'unavailable',
+        },
+        spo2: {
+          value: input.spo2,
+          unit: '%',
+          status: input.spo2 !== null ? 'valid' : 'unavailable',
+        },
+        temperature: {
+          value: input.temperatureCelsius,
+          unit: '°C',
+          status: input.temperatureCelsius !== null ? 'valid' : 'unavailable',
+        },
+        blood_pressure: {
+          systolic: hasBp ? input.systolicBp : null,
+          diastolic: hasBp ? input.diastolicBp : null,
+          unit: 'mmHg',
+          status: hasBp ? 'valid' : 'not_available',
+        },
+        signal_quality: 'good',
+        is_simulated: false,
+      }),
+    });
+    return res.data;
+  },
+
   async recordEmergencyEvent(
     patientId: string | null,
     notes?: string

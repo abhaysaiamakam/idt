@@ -13,6 +13,7 @@ from app.api.routes.devices import router as devices_router
 from app.api.routes.emergency import router as emergency_router
 from app.api.routes.health import router as health_router
 from app.api.routes.patients import router as patients_router
+from app.api.routes.public_health import router as public_health_router
 from app.api.routes.reports import router as reports_router
 from app.api.routes.symptoms import router as symptoms_router
 from app.api.routes.sync import router as sync_router
@@ -134,4 +135,5 @@ app.include_router(emergency_router)
 app.include_router(symptoms_router)
 app.include_router(reports_router)
 app.include_router(care_guidance_router)
+app.include_router(public_health_router)
 app.include_router(voice_router)

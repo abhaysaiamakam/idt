@@ -1700,7 +1700,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         askVillage: 'Which village or town are you from?',
         askMobile: 'If you have a 10-digit mobile number, you can share it now, or tap Skip.',
         askConsent: 'Do you clearly give consent to save this screening information locally and share with authorized health staff?',
-        vitalsGuidance: 'Please place your finger gently on the oxygen sensor and sit calmly while we check your readings.',
+        vitalsGuidance:
+          'Please enter the vital measurement details below, or leave them blank if not measured.',
         generatingReport: 'Thank you. I am preparing your preliminary screening report safely.',
         reportReady: 'Your screening report is ready below. Please review the notice and next steps.',
         sessionEnding: 'Thank you for visiting AarogyaPod. Wishing you good health!',
@@ -2608,7 +2609,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         askVillage: 'ನೀವು ಯಾವ ಊರು ಅಥವಾ ಗ್ರಾಮದಿಂದ ಬಂದಿದ್ದೀರಿ?',
         askMobile: 'ನಿಮ್ಮ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಇದ್ದರೆ ತಿಳಿಸಿ, ಅಥವಾ ಬಿಟ್ಟುಬಿಡಿ ಒತ್ತಿರಿ.',
         askConsent: 'ನಿಮ್ಮ ತಪಾಸಣಾ ಮಾಹಿತಿಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲು ಮತ್ತು ಆರೋಗ್ಯ ಸಿಬ್ಬಂದಿಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ನೀವು ಒಪ್ಪುತ್ತೀರಾ?',
-        vitalsGuidance: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬೆರಳನ್ನು ಆಕ್ಸಿಜನ್ ಸೆನ್ಸರ್ ಮೇಲೆ ಇಡಿ ಮತ್ತು ಶಾಂತವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ.',
+        vitalsGuidance:
+          'ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಜೀವಸೂಚಕ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ (ಅಳೆಯದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ).',
         generatingReport: 'ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ತಪಾಸಣಾ ವರದಿಯನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೇನೆ.',
         reportReady: 'ನಿಮ್ಮ ತಪಾಸಣಾ ವರದಿ ಸಿದ್ಧವಾಗಿದೆ. ದಯವಿಟ್ಟು ಎಚ್ಚರಿಕೆ ಸೂಚನೆ ಮತ್ತು ಮುಂದಿನ ಸಲಹೆಯನ್ನು ನೋಡಿ.',
         sessionEnding: 'ಆರೋಗ್ಯಪಾಡ್‌ಗೆ ಭೇಟಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನಿಮಗೆ ಉತ್ತಮ ಆರೋಗ್ಯವಿರಲಿ!',
@@ -3516,7 +3518,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         askVillage: 'आप किस गाँव या शहर से आए हैं?',
         askMobile: 'यदि आपके पास 10-अंकों का मोबाइल नंबर है तो बताएँ, वरना छोड़ें दबाएँ।',
         askConsent: 'क्या आप अपनी जांच जानकारी सुरक्षित रखने और अधिकृत स्वास्थ्य कर्मियों के साथ साझा करने की सहमति देते हैं?',
-        vitalsGuidance: 'कृपया अपनी उंगली ऑक्सीजन सेंसर पर रखें और माप लेते समय शांत बैठें।',
+        vitalsGuidance:
+          'कृपया नीचे दिए गए महत्वपूर्ण संकेत विवरण दर्ज करें (यदि नहीं मापा गया हो तो खाली छोड़ दें)।',
         generatingReport: 'धन्यवाद। आपकी प्रारंभिक जांच रिपोर्ट तैयार की जा रही है।',
         reportReady: 'आपकी जांच रिपोर्ट नीचे तैयार है। कृपया चेतावनी और अगले कदम देखें।',
         sessionEnding: 'आरोग्यपॉड आने के लिए धन्यवाद। आपका स्वास्थ्य अच्छा रहे!',

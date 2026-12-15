@@ -12,6 +12,10 @@ import { PatientInformationSection } from '../components/reports/PatientInformat
 import { VitalMeasurementsSection } from '../components/reports/VitalMeasurementsSection';
 import { SymptomSummarySection } from '../components/reports/SymptomSummarySection';
 import { PreliminaryResultSection } from '../components/reports/PreliminaryResultSection';
+import { ActionableGuidanceSection } from '../components/reports/ActionableGuidanceSection';
+import { PatientSlipAndSoapSection } from '../components/reports/PatientSlipAndSoapSection';
+import { PrintableScreeningReport } from '../components/reports/PrintableScreeningReport';
+import { usePrintMode } from '../hooks/usePrintMode';
 import { HealthcareReviewSection } from '../components/reports/HealthcareReviewSection';
 import { DoctorCareGuidanceSection } from '../components/reports/DoctorCareGuidanceSection';
 import { ReportActions } from '../components/reports/ReportActions';
@@ -27,6 +31,7 @@ export const ScreeningReportScreen: React.FC = () => {
   } = useKiosk();
 
   const [generating, setGenerating] = useState<boolean>(false);
+  const isPrinting = usePrintMode();
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [incompleteError, setIncompleteError] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -239,14 +244,24 @@ export const ScreeningReportScreen: React.FC = () => {
         </div>
       )}
 
-      <PatientReportHeader report={activeReport} />
-      <ReportDisclaimer validationStatus={activeReport.preliminary_result.rule_validation_status} />
-      <PatientInformationSection patientInfo={activeReport.patient_info} />
-      <VitalMeasurementsSection vitals={activeReport.vital_measurements} />
-      <SymptomSummarySection symptoms={activeReport.symptom_summary} />
-      <PreliminaryResultSection result={activeReport.preliminary_result} />
-      <HealthcareReviewSection review={activeReport.healthcare_review} />
-      <DoctorCareGuidanceSection guidances={careGuidances} />
+      <div className="print:hidden space-y-6">
+        <PatientReportHeader report={activeReport} />
+        <ReportDisclaimer validationStatus={activeReport.preliminary_result.rule_validation_status} />
+        <PatientInformationSection patientInfo={activeReport.patient_info} />
+        <VitalMeasurementsSection vitals={activeReport.vital_measurements} />
+        <SymptomSummarySection symptoms={activeReport.symptom_summary} />
+        <PatientSlipAndSoapSection report={activeReport} />
+        {activeReport.preliminary_result.care_guidance_plan && (
+          <ActionableGuidanceSection plan={activeReport.preliminary_result.care_guidance_plan} />
+        )}
+        <PreliminaryResultSection result={activeReport.preliminary_result} />
+        <HealthcareReviewSection review={activeReport.healthcare_review} />
+        <DoctorCareGuidanceSection guidances={careGuidances} />
+      </div>
+
+      {isPrinting && (
+        <PrintableScreeningReport report={activeReport} careGuidances={careGuidances} />
+      )}
     </motion.div>
   );
 };

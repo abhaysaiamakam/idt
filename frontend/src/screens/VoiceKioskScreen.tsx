@@ -70,6 +70,10 @@ import { AssistantAccessibility } from '../components/assistant/AssistantAccessi
 import { ReportDisclaimer } from '../components/reports/ReportDisclaimer';
 import { VitalMeasurementsSection } from '../components/reports/VitalMeasurementsSection';
 import { PreliminaryResultSection } from '../components/reports/PreliminaryResultSection';
+import { ActionableGuidanceSection } from '../components/reports/ActionableGuidanceSection';
+import { PatientSlipAndSoapSection } from '../components/reports/PatientSlipAndSoapSection';
+import { PrintableScreeningReport } from '../components/reports/PrintableScreeningReport';
+import { usePrintMode } from '../hooks/usePrintMode';
 import { HealthcareReviewSection } from '../components/reports/HealthcareReviewSection';
 import { DoctorCareGuidanceSection } from '../components/reports/DoctorCareGuidanceSection';
 import { ReportActions } from '../components/reports/ReportActions';
@@ -162,8 +166,16 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
   const [savingPatient, setSavingPatient] = useState<boolean>(false);
   const [liveVitalPacket, setLiveVitalPacket] = useState<VitalReadingPacket | null>(null);
   const [simulatingVitals, setSimulatingVitals] = useState<boolean>(false);
+  const [manualHr, setManualHr] = useState<string>('');
+  const [manualSpo2, setManualSpo2] = useState<string>('');
+  const [manualTemp, setManualTemp] = useState<string>('');
+  const [manualSysBp, setManualSysBp] = useState<string>('');
+  const [manualDiaBp, setManualDiaBp] = useState<string>('');
+  const [manualVitalsError, setManualVitalsError] = useState<string | null>(null);
   const [processingAssessment, setProcessingAssessment] = useState<boolean>(false);
   const [careGuidances, setCareGuidances] = useState<DoctorCareGuidanceOut[]>([]);
+  const isPrinting = usePrintMode();
+  const [dynamicNumberInput, setDynamicNumberInput] = useState<string>('');
   const [departurePromptVisible, setDeparturePromptVisible] = useState<boolean>(false);
 
   // Presence & audio capabilities
@@ -318,7 +330,7 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
     const videoEl = videoRef.current;
     if (videoEl) {
       videoEl.srcObject = cameraStream;
-      void videoEl.play().catch(() => {});
+      void videoEl.play().catch(() => { });
       detector.startMonitoring(videoEl, {
         onPresenceChange: (nextState) => {
           setPresenceState(nextState);
@@ -390,7 +402,7 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
       recognitionProvider.cancelListening();
       synthesisProvider.stop();
       if (simulatingVitals) {
-        void vitalsService.stopSimulation().catch(() => {});
+        void vitalsService.stopSimulation().catch(() => { });
         setSimulatingVitals(false);
       }
       if (releaseCam && cameraEnabled) {
@@ -402,6 +414,12 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
       setPendingConfirm(null);
       setMessages([]);
       setLiveVitalPacket(null);
+      setManualHr('');
+      setManualSpo2('');
+      setManualTemp('');
+      setManualSysBp('');
+      setManualDiaBp('');
+      setManualVitalsError(null);
       setCareGuidances([]);
       setReturningMatches([]);
       setReturningQuery('');
@@ -424,7 +442,7 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
 
   // Process parsed confirmation or manual typed text
   const commitEvaluatedInput = useCallback(
-    (proposal: PendingConfirmationDraft) => {
+    async (proposal: PendingConfirmationDraft) => {
       appendMessage('patient', proposal.rawTranscript);
       setPendingConfirm(null);
 
@@ -436,16 +454,50 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
       }
 
       if (stage === 'SYMPTOM_DISCOVERY' || stage === 'SYMPTOM_CONFIRM') {
-        const updatedDraft: ConversationalIntakeDraft = {
+        const rawText = proposal.extractedText ?? proposal.rawTranscript;
+        let updatedDraft: ConversationalIntakeDraft = {
           ...draft,
           selectedCategories: proposal.extractedCategories ?? draft.selectedCategories,
-          freeTextDescription: proposal.extractedText ?? proposal.rawTranscript,
+          freeTextDescription: rawText,
           durationCode: proposal.extractedDuration ?? draft.durationCode,
           severity: proposal.extractedSeverity ?? draft.severity,
           progression: proposal.extractedProgression ?? draft.progression,
           voiceConfirmedUsed: true,
         };
-        setDraft(updatedDraft);
+
+        // Call Python-Safety -> Ollama-NLU interpret endpoint for multi-slot & WHO/NHM symptom-specific follow-ups
+        try {
+          setRobotState('PROCESSING');
+          const interpreted = await symptomService.interpretUtterance({
+            text: rawText,
+            preferred_language: language,
+            already_collected_categories: updatedDraft.selectedCategories,
+            already_collected_duration: updatedDraft.durationCode,
+            already_collected_severity: updatedDraft.severity,
+            already_collected_progression: updatedDraft.progression,
+            offline_mode: !effectiveOnline,
+          });
+          updatedDraft = {
+            ...updatedDraft,
+            selectedCategories:
+              interpreted.detected_categories.length > 0
+                ? Array.from(
+                  new Set([...updatedDraft.selectedCategories, ...interpreted.detected_categories])
+                )
+                : updatedDraft.selectedCategories,
+            durationCode: updatedDraft.durationCode ?? interpreted.detected_duration,
+            severity: updatedDraft.severity ?? interpreted.detected_severity,
+            progression: updatedDraft.progression ?? interpreted.detected_progression,
+            dynamicFollowUps: interpreted.follow_up_questions,
+            dynamicFlowUsed: interpreted.follow_up_questions.length > 0,
+          };
+          if (interpreted.empathetic_ack) {
+            appendMessage('robot', interpreted.empathetic_ack, language);
+          }
+        } catch {
+          // Local interpreter already handled slots; continue cleanly
+        }
+
         const nextStep = determineNextSymptomFollowUpStage(updatedDraft, Boolean(activePatient));
         const finalDraft = { ...updatedDraft, activeFollowUpKey: nextStep.nextFollowUpKey };
         setDraft(finalDraft);
@@ -485,6 +537,73 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
           progression: proposal.extractedProgression,
           voiceConfirmedUsed: true,
         };
+        const nextStep = determineNextSymptomFollowUpStage(updatedDraft, Boolean(activePatient));
+        const finalDraft = { ...updatedDraft, activeFollowUpKey: nextStep.nextFollowUpKey };
+        setDraft(finalDraft);
+        advanceToStage(nextStep.stage, finalDraft);
+        return;
+      }
+
+      if (stage === 'FOLLOWUP_DYNAMIC' && (proposal.extractedText || proposal.extractedYesNo)) {
+        const answerLabel =
+          proposal.extractedText ??
+          (proposal.extractedYesNo
+            ? t.symptomAssessment.followUpAnswers[proposal.extractedYesNo]
+            : proposal.rawTranscript);
+        const currentQ = draft.dynamicFollowUps?.[0];
+        let canonicalKey = answerLabel;
+        if (currentQ && currentQ.option_keys && currentQ.option_keys.length > 0) {
+          const idx = currentQ.quick_options.findIndex(
+            (opt) => opt.trim().toLowerCase() === answerLabel.trim().toLowerCase()
+          );
+          if (idx >= 0 && currentQ.option_keys[idx]) {
+            canonicalKey = currentQ.option_keys[idx];
+          } else if (proposal.extractedYesNo === 'yes') {
+            canonicalKey = 'Yes';
+          } else if (proposal.extractedYesNo === 'no') {
+            canonicalKey = 'No';
+          }
+        }
+        let remainingDynamic = (draft.dynamicFollowUps ?? []).slice(1);
+        if (currentQ) {
+          remainingDynamic = remainingDynamic.filter((nextQ) => {
+            const dep = nextQ.depends_on;
+            if (!dep || dep.question_id !== currentQ.question_id) return true;
+            if (dep.equals) return canonicalKey.toLowerCase() === dep.equals.toLowerCase();
+            if (dep.not_equals) return canonicalKey.toLowerCase() !== dep.not_equals.toLowerCase();
+            return true;
+          });
+        }
+        const qaNote = currentQ ? `${currentQ.question_text} -> ${answerLabel}` : null;
+        const nextAdditional = { ...draft.additionalAnswers };
+        const isYes = canonicalKey.trim().toLowerCase() === 'yes';
+        const isNo = canonicalKey.trim().toLowerCase() === 'no';
+        if (currentQ && isYes) {
+          if (
+            currentQ.question_id === 'breathing_now' ||
+            currentQ.question_id === 'breathing_at_rest' ||
+            currentQ.question_id === 'cough_wheezing'
+          ) {
+            nextAdditional.has_difficulty_breathing = 'yes';
+          }
+          if (currentQ.question_id === 'chest_now' || currentQ.question_id === 'chest_radiation') {
+            nextAdditional.has_chest_discomfort = 'yes';
+          }
+          if (currentQ.question_id === 'dizziness_neuro' || currentQ.question_id === 'headache_neuro') {
+            nextAdditional.lost_consciousness = 'yes';
+          }
+        } else if (currentQ && isNo && currentQ.question_id === 'vomiting_keep_fluids') {
+          nextAdditional.repeated_vomiting = 'yes';
+        }
+        const updatedDraft: ConversationalIntakeDraft = {
+          ...draft,
+          additionalAnswers: nextAdditional,
+          freeTextDescription: [draft.freeTextDescription, qaNote].filter(Boolean).join(' | '),
+          dynamicFollowUps: remainingDynamic,
+          dynamicFlowUsed: true,
+          voiceConfirmedUsed: true,
+        };
+        setDynamicNumberInput('');
         const nextStep = determineNextSymptomFollowUpStage(updatedDraft, Boolean(activePatient));
         const finalDraft = { ...updatedDraft, activeFollowUpKey: nextStep.nextFollowUpKey };
         setDraft(finalDraft);
@@ -704,10 +823,71 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
 
   const handleFinishVitalsAndGenerateReport = async () => {
     if (!activePatient) return;
+    setManualVitalsError(null);
+
+    const hrVal = manualHr.trim() ? Number(manualHr.trim()) : null;
+    const spo2Val = manualSpo2.trim() ? Number(manualSpo2.trim()) : null;
+    const tempFVal = manualTemp.trim() ? Number(manualTemp.trim()) : null;
+    const sysVal = manualSysBp.trim() ? Number(manualSysBp.trim()) : null;
+    const diaVal = manualDiaBp.trim() ? Number(manualDiaBp.trim()) : null;
+
+    if (hrVal !== null && (Number.isNaN(hrVal) || hrVal < 25 || hrVal > 250)) {
+      setManualVitalsError('Heart rate must be between 25 and 250 bpm.');
+      return;
+    }
+    if (spo2Val !== null && (Number.isNaN(spo2Val) || spo2Val < 40 || spo2Val > 100)) {
+      setManualVitalsError('Blood Oxygen (SpO₂) must be between 40 and 100%.');
+      return;
+    }
+    if (tempFVal !== null && (Number.isNaN(tempFVal) || tempFVal < 86 || tempFVal > 111.2)) {
+      setManualVitalsError('Body Temperature must be between 86.0 and 111.2 °F.');
+      return;
+    }
+    const tempVal =
+      tempFVal !== null ? Math.round((((tempFVal - 32) * 5) / 9) * 10) / 10 : null;
+    if ((sysVal !== null && diaVal === null) || (sysVal === null && diaVal !== null)) {
+      setManualVitalsError('Please enter both Systolic and Diastolic Blood Pressure.');
+      return;
+    }
+    if (
+      sysVal !== null &&
+      diaVal !== null &&
+      (Number.isNaN(sysVal) ||
+        Number.isNaN(diaVal) ||
+        sysVal < 50 ||
+        sysVal > 260 ||
+        diaVal < 30 ||
+        diaVal > 160 ||
+        sysVal <= diaVal)
+    ) {
+      setManualVitalsError('Blood pressure must be valid (Systolic 50–260 > Diastolic 30–160).');
+      return;
+    }
+
     if (simulatingVitals) {
       await vitalsService.stopSimulation().catch(() => {});
       setSimulatingVitals(false);
     }
+
+    const hasManualInput =
+      hrVal !== null || spo2Val !== null || tempVal !== null || (sysVal !== null && diaVal !== null);
+    if (hasManualInput) {
+      try {
+        const saved = await vitalsService.saveManualVitals({
+          patientId: activePatient.id,
+          heartRate: hrVal,
+          spo2: spo2Val,
+          temperatureCelsius: tempVal,
+          systolicBp: sysVal,
+          diastolicBp: diaVal,
+        });
+        setLiveVitalPacket(saved);
+      } catch {
+        setManualVitalsError(t.screeningReport.backendError);
+        return;
+      }
+    }
+
     advanceToStage('ASSESSMENT_AND_REPORT');
     setProcessingAssessment(true);
     setErrorBanner(null);
@@ -749,7 +929,9 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
 
       setStage('RESULT_AND_REPORT');
       setRobotState('RESULT_EXPLANATION');
-      const spokenSummary = buildSpokenReportExplanation(report, language);
+      const guidancePlan = report.preliminary_result.care_guidance_plan;
+      const spokenSummary =
+        guidancePlan?.spoken_summary || buildSpokenReportExplanation(report, language);
       appendMessage('robot', spokenSummary, language);
       speakText(spokenSummary, language);
     } catch {
@@ -792,9 +974,8 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
 
   return (
     <div
-      className={`space-y-6 rounded-3xl p-2 sm:p-4 ${
-        highContrast ? 'bg-slate-950 text-white' : ''
-      }`}
+      className={`space-y-6 rounded-3xl p-2 sm:p-4 ${highContrast ? 'bg-slate-950 text-white' : ''
+        }`}
     >
       {/* Hidden local-only optical presence video element (zero recording or transmission) */}
       <video ref={videoRef} muted playsInline className="sr-only" aria-hidden="true" />
@@ -808,13 +989,12 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
             return (
               <li
                 key={label}
-                className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  current
-                    ? 'bg-teal-700 text-white'
-                    : done
-                      ? 'bg-emerald-100 text-emerald-950'
-                      : 'bg-slate-200/80 text-slate-700'
-                }`}
+                className={`rounded-full px-3 py-1 text-xs font-bold ${current
+                  ? 'bg-teal-700 text-white'
+                  : done
+                    ? 'bg-emerald-100 text-emerald-950'
+                    : 'bg-slate-200/80 text-slate-700'
+                  }`}
               >
                 {idx + 1}. {label}
               </li>
@@ -959,11 +1139,10 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
                       handleSelectLanguageAndBegin(opt.code);
                     }}
                     aria-pressed={language === opt.code}
-                    className={`kiosk-touch-target flex w-full items-center justify-between rounded-xl border-2 px-4 py-3 text-start ${
-                      language === opt.code
-                        ? 'border-teal-700 bg-teal-50 text-teal-950'
-                        : 'border-slate-300 bg-white text-slate-900 hover:border-teal-600'
-                    }`}
+                    className={`kiosk-touch-target flex w-full items-center justify-between rounded-xl border-2 px-4 py-3 text-start ${language === opt.code
+                      ? 'border-teal-700 bg-teal-50 text-teal-950'
+                      : 'border-slate-300 bg-white text-slate-900 hover:border-teal-600'
+                      }`}
                   >
                     <div>
                       <div className="text-lg font-bold">{opt.nativeName}</div>
@@ -1064,6 +1243,73 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
                     {t.symptomAssessment.categories[cat]}
                   </button>
                 ))}
+              </div>
+            )}
+
+            {stage === 'FOLLOWUP_DYNAMIC' && !pendingConfirm && (draft.dynamicFollowUps?.length ?? 0) > 0 && (
+              <div className="space-y-3">
+                {draft.dynamicFollowUps![0].answer_type === 'number' && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!dynamicNumberInput.trim()) return;
+                      const unit = draft.dynamicFollowUps![0].unit
+                        ? ` ${draft.dynamicFollowUps![0].unit}`
+                        : '';
+                      const val = `${dynamicNumberInput.trim()}${unit}`;
+                      void commitEvaluatedInput({
+                        stage,
+                        rawTranscript: val,
+                        summaryText: val,
+                        extractedText: val,
+                        ambiguous: false,
+                      });
+                    }}
+                    className="flex flex-wrap items-center gap-2"
+                  >
+                    <input
+                      type="number"
+                      step="any"
+                      value={dynamicNumberInput}
+                      onChange={(e) => setDynamicNumberInput(e.target.value)}
+                      placeholder={
+                        language === 'kn'
+                          ? `ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ${draft.dynamicFollowUps![0].unit ? ` (${draft.dynamicFollowUps![0].unit})` : ''}`
+                          : language === 'hi'
+                            ? `संख्या दर्ज करें${draft.dynamicFollowUps![0].unit ? ` (${draft.dynamicFollowUps![0].unit})` : ''}`
+                            : `Enter value${draft.dynamicFollowUps![0].unit ? ` (${draft.dynamicFollowUps![0].unit})` : ''}`
+                      }
+                      className="w-56 rounded-xl border-2 border-teal-600 bg-white px-4 py-3 text-base font-bold text-slate-900"
+                    />
+                    <button
+                      type="submit"
+                      className="kiosk-touch-target rounded-xl bg-teal-700 px-5 py-3 text-base font-bold text-white hover:bg-teal-800"
+                    >
+                      {language === 'kn' ? 'ಸಲ್ಲಿಸಿ' : language === 'hi' ? 'जमा करें' : 'Submit'}
+                    </button>
+                  </form>
+                )}
+
+                <div className="flex flex-wrap gap-2.5">
+                  {draft.dynamicFollowUps![0].quick_options.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() =>
+                        void commitEvaluatedInput({
+                          stage,
+                          rawTranscript: opt,
+                          summaryText: opt,
+                          extractedText: opt,
+                          ambiguous: false,
+                        })
+                      }
+                      className="kiosk-touch-target rounded-xl border-2 border-teal-700 bg-teal-50 px-5 py-3 text-base font-bold text-teal-950 hover:bg-teal-100"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -1282,57 +1528,108 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
       {/* STAGE 8: VOICE-GUIDED HEALTH MEASUREMENTS */}
       {stage === 'VITALS_GUIDANCE' && (
         <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          {liveVitalPacket?.is_simulated && <SimulationModeBanner />}
+          <div className="rounded-2xl border-2 border-teal-200 bg-teal-50/70 p-4 text-sm font-semibold text-teal-950">
+            {language === 'kn'
+              ? 'ಯಾವುದೇ ಬಾಹ್ಯ ಸೆನ್ಸರ್ ಸಾಧನಗಳು ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. ದಯವಿಟ್ಟು ಹೃದಯ ಬಡಿತ, SpO₂, ತಾಪಮಾನ ಮತ್ತು ರಕ್ತದೊತ್ತಡವನ್ನು ಕೈಯಾರೆ ನಮೂದಿಸಿ (ಅಳೆಯದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ).'
+              : language === 'hi'
+                ? 'कोई बाहरी सेंसर डिवाइस जुड़ा नहीं है। कृपया हृदय गति, SpO₂, तापमान और रक्तचाप (BP) मैन्युअल रूप से दर्ज करें (यदि नहीं मापा गया हो तो खाली छोड़ दें)।'
+                : 'No external sensor devices are connected. Please enter Heart Rate, SpO₂, Body Temperature, and Blood Pressure manually (leave blank if not measured).'}
+          </div>
 
-          <div className="grid gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-bold text-slate-600">
-                {t.vitalMonitoring.cards.heartRateTitle}
-              </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">
-                {liveVitalPacket?.heart_rate.value ?? '—'}{' '}
-                {liveVitalPacket?.heart_rate.value !== null && liveVitalPacket?.heart_rate.value !== undefined ? 'bpm' : ''}
-              </div>
+          {manualVitalsError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900"
+            >
+              {manualVitalsError}
             </div>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold text-slate-700">
+                {t.vitalMonitoring.cards.heartRateTitle} (bpm)
+              </div>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={25}
+                max={250}
+                value={manualHr}
+                onChange={(e) => setManualHr(e.target.value)}
+                placeholder="e.g. 76"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-lg font-bold text-slate-900"
+              />
+            </label>
+
+            <label className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold text-slate-700">
+                {t.vitalMonitoring.cards.spo2Title} (%)
+              </div>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={40}
+                max={100}
+                value={manualSpo2}
+                onChange={(e) => setManualSpo2(e.target.value)}
+                placeholder="e.g. 98"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-lg font-bold text-slate-900"
+              />
+            </label>
+
+            <label className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold text-slate-700">
+                {t.vitalMonitoring.cards.temperatureTitle} (°F)
+              </div>
+              <input
+                type="number"
+                step="0.1"
+                inputMode="decimal"
+                min={86}
+                max={111.2}
+                value={manualTemp}
+                onChange={(e) => setManualTemp(e.target.value)}
+                placeholder="e.g. 98.6"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-lg font-bold text-slate-900"
+              />
+            </label>
+
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-bold text-slate-600">
-                {t.vitalMonitoring.cards.spo2Title}
+              <div className="text-xs font-bold text-slate-700">
+                {t.vitalMonitoring.cards.bpTitle} (mmHg)
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">
-                {liveVitalPacket?.spo2.value ?? '—'}{' '}
-                {liveVitalPacket?.spo2.value !== null && liveVitalPacket?.spo2.value !== undefined ? '%' : ''}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-bold text-slate-600">
-                {t.vitalMonitoring.cards.temperatureTitle}
-              </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">
-                {liveVitalPacket?.temperature.value ?? '—'}{' '}
-                {liveVitalPacket?.temperature.value !== null && liveVitalPacket?.temperature.value !== undefined ? '°C' : ''}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-              <div className="text-xs font-bold text-amber-900">
-                {t.vitalMonitoring.cards.bpTitle}
-              </div>
-              <div className="mt-1 text-sm font-bold text-amber-950">
-                {t.vitalMonitoring.cards.bpUnavailableText}
+              <div className="mt-2 flex items-center gap-1.5">
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={50}
+                  max={260}
+                  value={manualSysBp}
+                  onChange={(e) => setManualSysBp(e.target.value)}
+                  placeholder="120"
+                  aria-label="Systolic BP"
+                  className="w-1/2 rounded-xl border border-slate-300 bg-white px-2.5 py-2.5 text-base font-bold text-slate-900"
+                />
+                <span className="font-bold text-slate-500">/</span>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={30}
+                  max={160}
+                  value={manualDiaBp}
+                  onChange={(e) => setManualDiaBp(e.target.value)}
+                  placeholder="80"
+                  aria-label="Diastolic BP"
+                  className="w-1/2 rounded-xl border border-slate-300 bg-white px-2.5 py-2.5 text-base font-bold text-slate-900"
+                />
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {!simulatingVitals && (
-              <button
-                type="button"
-                onClick={() => void handleStartSimulatedVitalsCheck()}
-                className="kiosk-touch-target inline-flex items-center gap-2 rounded-2xl border-2 border-teal-700 bg-white px-5 py-3.5 text-base font-bold text-teal-900 hover:bg-teal-50"
-              >
-                <Activity className="h-5 w-5" aria-hidden="true" />
-                <span>{t.vitalMonitoring.startMonitoringCta}</span>
-              </button>
-            )}
+          {liveVitalPacket?.is_simulated && <SimulationModeBanner />}
+
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => void handleFinishVitalsAndGenerateReport()}
@@ -1341,6 +1638,17 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
               <span>{t.voiceKiosk.continueToAssessmentCta}</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
+
+            {!simulatingVitals && (
+              <button
+                type="button"
+                onClick={() => void handleStartSimulatedVitalsCheck()}
+                className="kiosk-touch-target inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              >
+                <Activity className="h-4 w-4" aria-hidden="true" />
+                <span>{t.vitalMonitoring.startMonitoringCta} (Demo)</span>
+              </button>
+            )}
           </div>
         </section>
       )}
@@ -1356,41 +1664,57 @@ export const VoiceKioskScreen: React.FC<VoiceKioskScreenProps> = ({
       {/* STAGE 10: PRELIMINARY RESULT, REPORT & CARE GUIDANCE */}
       {stage === 'RESULT_AND_REPORT' && lastScreeningReport && (
         <div className="report-print-root space-y-5">
-          <AarogyaRobot
-            robotState={robotState}
-            promptText={currentPrompt}
-            cameraStatus={cameraStatus}
-            presenceState={presenceState}
-            voiceCapabilities={voiceCapabilities}
-            isListening={false}
-            isSpeaking={isSpeaking}
-            largeText={largeText}
-            highContrast={highContrast}
-          />
+          <div className="print:hidden space-y-5">
+            <AarogyaRobot
+              robotState={robotState}
+              promptText={currentPrompt}
+              cameraStatus={cameraStatus}
+              presenceState={presenceState}
+              voiceCapabilities={voiceCapabilities}
+              isListening={false}
+              isSpeaking={isSpeaking}
+              largeText={largeText}
+              highContrast={highContrast}
+            />
 
-          <ReportActions
-            report={lastScreeningReport}
-            onBackToDashboard={() => handleEndSessionSafely(false)}
-          />
+            <ReportActions
+              report={lastScreeningReport}
+              onBackToDashboard={() => handleEndSessionSafely(false)}
+            />
 
-          <ReportDisclaimer
-            validationStatus={lastScreeningReport.preliminary_result.rule_validation_status}
-          />
-          <PreliminaryResultSection result={lastScreeningReport.preliminary_result} />
-          <VitalMeasurementsSection vitals={lastScreeningReport.vital_measurements} />
-          <HealthcareReviewSection review={lastScreeningReport.healthcare_review} />
-          <DoctorCareGuidanceSection guidances={careGuidances} />
+            <ReportDisclaimer
+              validationStatus={lastScreeningReport.preliminary_result.rule_validation_status}
+            />
+            <PatientSlipAndSoapSection report={lastScreeningReport} />
+            {lastScreeningReport.preliminary_result.care_guidance_plan && (
+              <ActionableGuidanceSection
+                plan={lastScreeningReport.preliminary_result.care_guidance_plan}
+                onSpeakAdvice={(txt) => speakText(txt, language)}
+              />
+            )}
+            <PreliminaryResultSection result={lastScreeningReport.preliminary_result} />
+            <VitalMeasurementsSection vitals={lastScreeningReport.vital_measurements} />
+            <HealthcareReviewSection review={lastScreeningReport.healthcare_review} />
+            <DoctorCareGuidanceSection guidances={careGuidances} />
 
-          <div className="print-hidden flex justify-end">
-            <button
-              type="button"
-              onClick={() => handleEndSessionSafely(true)}
-              className="kiosk-touch-target inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-6 py-4 text-base font-bold text-white hover:bg-slate-800"
-            >
-              <LogOut className="h-5 w-5" aria-hidden="true" />
-              <span>{t.voiceKiosk.finishSessionCta}</span>
-            </button>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => handleEndSessionSafely(true)}
+                className="kiosk-touch-target inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-6 py-4 text-base font-bold text-white hover:bg-slate-800"
+              >
+                <LogOut className="h-5 w-5" aria-hidden="true" />
+                <span>{t.voiceKiosk.finishSessionCta}</span>
+              </button>
+            </div>
           </div>
+
+          {isPrinting && (
+            <PrintableScreeningReport
+              report={lastScreeningReport}
+              careGuidances={careGuidances}
+            />
+          )}
         </div>
       )}
 

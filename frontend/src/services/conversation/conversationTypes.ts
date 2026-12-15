@@ -2,6 +2,7 @@ import { LanguageCode } from '../../types/kiosk';
 import { GenderOption } from '../../types/patient';
 import {
   DurationCode,
+  DynamicFollowUpQuestion,
   FollowUpAnswer,
   FollowUpQuestionKey,
   ProgressionCode,
@@ -33,6 +34,7 @@ export type ConversationStage =
   | 'FOLLOWUP_DURATION'
   | 'FOLLOWUP_SEVERITY'
   | 'FOLLOWUP_PROGRESSION'
+  | 'FOLLOWUP_DYNAMIC'
   | 'FOLLOWUP_RED_FLAG'
   | 'PATIENT_MODE'
   | 'RETURNING_LOOKUP'
@@ -79,6 +81,8 @@ export interface ConversationalIntakeDraft {
   progression: ProgressionCode | null;
   additionalAnswers: Partial<Record<FollowUpQuestionKey, FollowUpAnswer>>;
   activeFollowUpKey: FollowUpQuestionKey | null;
+  dynamicFollowUps?: DynamicFollowUpQuestion[];
+  dynamicFlowUsed?: boolean;
 
   fullName: string;
   ageYears: number | null;
@@ -98,6 +102,8 @@ export function createInitialIntakeDraft(): ConversationalIntakeDraft {
     progression: null,
     additionalAnswers: {},
     activeFollowUpKey: null,
+    dynamicFollowUps: [],
+    dynamicFlowUsed: false,
     fullName: '',
     ageYears: null,
     gender: null,

@@ -55,6 +55,18 @@ export const AarogyaRobot: React.FC<AarogyaRobotProps> = ({
             label={`${t.voiceKiosk.robotName}: ${t.voiceKiosk.robotStates[robotState]}`}
             size="lg"
           />
+          {isListening && (
+            <div
+              aria-hidden="true"
+              className="mt-3 flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1"
+            >
+              <span className="h-2.5 w-1 animate-pulse rounded-full bg-teal-600" />
+              <span className="h-4 w-1 animate-pulse rounded-full bg-teal-700 [animation-delay:120ms]" />
+              <span className="h-5 w-1 animate-pulse rounded-full bg-teal-800 [animation-delay:240ms]" />
+              <span className="h-3.5 w-1 animate-pulse rounded-full bg-teal-700 [animation-delay:360ms]" />
+              <span className="h-2.5 w-1 animate-pulse rounded-full bg-teal-600 [animation-delay:480ms]" />
+            </div>
+          )}
         </div>
 
         <div className="space-y-4 lg:col-span-8">

@@ -15,9 +15,15 @@ export function determineNextSymptomFollowUpStage(
     return { stage: 'FOLLOWUP_PROGRESSION', nextFollowUpKey: null };
   }
 
-  const remaining = computeRemainingFollowUpKeys(draft);
-  if (remaining.length > 0) {
-    return { stage: 'FOLLOWUP_RED_FLAG', nextFollowUpKey: remaining[0] };
+  if ((draft.dynamicFollowUps?.length ?? 0) > 0) {
+    return { stage: 'FOLLOWUP_DYNAMIC', nextFollowUpKey: null };
+  }
+
+  if (!draft.dynamicFlowUsed) {
+    const remaining = computeRemainingFollowUpKeys(draft);
+    if (remaining.length > 0) {
+      return { stage: 'FOLLOWUP_RED_FLAG', nextFollowUpKey: remaining[0] };
+    }
   }
 
   if (hasActivePatient) {
@@ -40,6 +46,7 @@ export function stageToDefaultRobotState(stage: ConversationStage): RobotState {
     case 'FOLLOWUP_DURATION':
     case 'FOLLOWUP_SEVERITY':
     case 'FOLLOWUP_PROGRESSION':
+    case 'FOLLOWUP_DYNAMIC':
     case 'FOLLOWUP_RED_FLAG':
     case 'PATIENT_MODE':
     case 'RETURNING_LOOKUP':

@@ -15,9 +15,15 @@ from app.schemas.symptom import (
     SymptomAssessRequest,
     SymptomAssessmentEnvelope,
     SymptomAssessmentListEnvelope,
+    SymptomInterpretEnvelope,
+    SymptomInterpretRequest,
     SymptomReviewRequest,
     SymptomStatusEnvelope,
     SymptomStatusOut,
+)
+from app.services.clinical_guidance_engine import (
+    check_ollama_available,
+    interpret_patient_input,
 )
 from app.services.gemini_symptom_service import (
     GeminiSymptomGateway,
@@ -63,17 +69,34 @@ def _verify_doctor_patient_assignment(
 def get_symptom_engine_status(
     gemini: GeminiSymptomGateway = Depends(get_gemini_symptom_gateway),
 ) -> SymptomStatusEnvelope:
-    """Return local deterministic engine availability and non-secret Gemini configuration status."""
+    """Return local deterministic engine availability and non-secret Gemini/Ollama configuration status."""
     return SymptomStatusEnvelope(
         data=SymptomStatusOut(
             local_engine_available=True,
             gemini_configured=gemini.is_configured(),
             gemini_model=settings.gemini_model,
+            ollama_available=check_ollama_available(),
+            ollama_model=settings.ollama_model,
             rule_set_version=RULE_SET_VERSION,
             rule_validation_status=RULE_VALIDATION_STATUS,  # type: ignore[arg-type]
             clinician_approved=False,
         )
     )
+
+
+@router.post(
+    "/interpret",
+    response_model=SymptomInterpretEnvelope,
+    dependencies=[Depends(verify_kiosk_device_header)],
+)
+def interpret_symptom_utterance(
+    payload: SymptomInterpretRequest,
+) -> SymptomInterpretEnvelope:
+    """
+    Python Safety Floor -> Local Ollama NLU -> Python Fallback.
+    Extracts multi-slot symptom info and returns symptom-specific follow-up questions.
+    """
+    return SymptomInterpretEnvelope(data=interpret_patient_input(payload))
 
 
 @router.post(

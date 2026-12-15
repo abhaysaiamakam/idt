@@ -98,6 +98,63 @@ export interface ClinicalRuleGovernance {
   rationale: string;
 }
 
+export interface HealthIndicatorItem {
+  metric: 'heart_rate' | 'spo2' | 'temperature' | 'blood_pressure';
+  label: string;
+  value_display: string;
+  status: 'normal' | 'elevated' | 'low' | 'critical' | 'unavailable';
+  threshold_note: string;
+  is_simulated: boolean;
+}
+
+export interface CareGuidancePlan {
+  patient_health_summary: string;
+  health_indicators: HealthIndicatorItem[];
+  risk_and_urgency_label: string;
+  immediate_recommendations: string[];
+  nutrition_and_hydration: string[];
+  wellness_and_precautions: string[];
+  warning_signs: string[];
+  referral_guidance: string;
+  follow_up_plan: string;
+  questions_for_doctor: string[];
+  spoken_summary: string;
+  guidance_source: 'ollama_rag' | 'clinical_kb_fallback';
+  model_used: string | null;
+}
+
+export interface DynamicFollowUpQuestion {
+  question_id: string;
+  question_text: string;
+  target_slot: string;
+  answer_type: 'options' | 'number' | 'text';
+  quick_options: string[];
+  option_keys?: string[];
+  unit?: string | null;
+  depends_on?: Record<string, string> | null;
+}
+
+export interface SymptomInterpretInput {
+  text: string;
+  preferred_language: LanguageCode;
+  already_collected_categories?: SymptomCategoryCode[];
+  already_collected_duration?: DurationCode | null;
+  already_collected_severity?: SeverityCode | null;
+  already_collected_progression?: ProgressionCode | null;
+  asked_question_ids?: string[];
+  offline_mode?: boolean;
+}
+
+export interface SymptomInterpretResult {
+  detected_categories: SymptomCategoryCode[];
+  detected_duration: DurationCode | null;
+  detected_severity: SeverityCode | null;
+  detected_progression: ProgressionCode | null;
+  follow_up_questions: DynamicFollowUpQuestion[];
+  empathetic_ack: string;
+  source: 'ollama_nlu' | 'local_nlu_fallback';
+}
+
 export interface VitalContextSnapshot {
   has_measurements: boolean;
   measured_at: string | null;
@@ -136,6 +193,7 @@ export interface SymptomAssessmentOut {
   ai_assisted: boolean;
   ai_status: AIProcessingStatusCode;
   ai_extracted: GeminiExtractionOutput | null;
+  care_guidance_plan?: CareGuidancePlan | null;
   offline_completed: boolean;
   is_simulated_context: boolean;
   vital_context: VitalContextSnapshot;
@@ -151,6 +209,8 @@ export interface SymptomStatusOut {
   local_engine_available: boolean;
   gemini_configured: boolean;
   gemini_model: string;
+  ollama_available?: boolean;
+  ollama_model?: string;
   rule_set_version: string;
   rule_validation_status: 'NOT_CLINICALLY_VALIDATED' | 'CLINICALLY_VALIDATED';
   clinician_approved: boolean;

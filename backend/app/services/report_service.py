@@ -36,9 +36,14 @@ from app.schemas.report import (
     ScreeningReportOut,
     UNREVIEWED_STAFF_NOTICE,
 )
-from app.schemas.symptom import ClinicalRuleGovernance, RiskCategory
+from app.schemas.symptom import (
+    CareGuidancePlan,
+    ClinicalRuleGovernance,
+    RiskCategory,
+)
 from app.schemas.vital import ensure_utc_datetime
 from app.services.patient_service import PatientNotFoundError
+from app.services.public_health_service import auto_schedule_asha_task_for_report
 from app.services.symptom_rules_service import (
     IMPORTANT_LIMITATIONS,
     RULE_SOURCE_REFERENCE,
@@ -666,6 +671,13 @@ class ReportService:
             ai_status=assessment.ai_status,  # type: ignore[arg-type]
         )
 
+        raw_guidance = symptoms_blob.get("care_guidance_plan")
+        care_guidance_plan = (
+            CareGuidancePlan.model_validate(raw_guidance)
+            if isinstance(raw_guidance, dict)
+            else None
+        )
+
         classification_section = ReportClassificationSection(
             preliminary_classification=assessment.risk_category,  # type: ignore[arg-type]
             explanation=_risk_explanation(assessment.risk_category),  # type: ignore[arg-type]
@@ -675,6 +687,7 @@ class ReportService:
             rule_set_version=assessment.rule_set_version,
             rule_validation_status=assessment.rule_validation_status,  # type: ignore[arg-type]
             disclaimer=REPORT_MEDICAL_DISCLAIMER,
+            care_guidance_plan=care_guidance_plan,
         )
 
         snapshot_payload = {
@@ -722,6 +735,11 @@ class ReportService:
         enqueue_report_outbox(self.db, row)
         self.db.commit()
         self.db.refresh(row)
+
+        try:
+            auto_schedule_asha_task_for_report(self.db, row)
+        except Exception as exc:  # pragma: no cover
+            logger.warning("Failed to auto-schedule ASHA task for report=%s: %s", row.id, exc)
 
         logger.info(
             "Generated screening report code=%s status=%s classification=%s",
@@ -806,6 +824,11 @@ class ReportService:
         )
         self.db.commit()
         self.db.refresh(row)
+
+        try:
+            auto_schedule_asha_task_for_report(self.db, row)
+        except Exception as exc:  # pragma: no cover
+            logger.warning("Failed to auto-schedule ASHA task for report=%s: %s", row.id, exc)
         return _to_report_out(row)
 
     def build_patient_health_record(

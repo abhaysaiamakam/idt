@@ -132,6 +132,19 @@ export function interpretConversationInput(
     };
   }
 
+  if (stage === 'FOLLOWUP_DYNAMIC') {
+    const yesNo = extractYesNoAnswer(clean);
+    const label = yesNo ? dict.symptomAssessment.followUpAnswers[yesNo] : clean;
+    return {
+      stage,
+      rawTranscript: clean,
+      summaryText: label,
+      extractedYesNo: yesNo,
+      extractedText: label,
+      ambiguous: false,
+    };
+  }
+
   if (stage === 'FOLLOWUP_RED_FLAG' && activeFollowUpKey) {
     const ans = extractYesNoAnswer(clean);
     return {

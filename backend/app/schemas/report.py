@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.symptom import (
     AIProcessingStatus,
+    CareGuidancePlan,
     ClinicalRuleGovernance,
     DurationCode,
     FollowUpAnswer,
@@ -133,6 +134,7 @@ class ReportClassificationSection(BaseModel):
     rule_set_version: str
     rule_validation_status: Literal["NOT_CLINICALLY_VALIDATED", "CLINICALLY_VALIDATED"]
     disclaimer: str = REPORT_MEDICAL_DISCLAIMER
+    care_guidance_plan: Optional[CareGuidancePlan] = None
 
 
 class ReportReviewSection(BaseModel):

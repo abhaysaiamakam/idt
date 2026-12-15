@@ -1,6 +1,7 @@
 import { LanguageCode } from './kiosk';
 import {
   AIProcessingStatusCode,
+  CareGuidancePlan,
   ClinicalRuleGovernance,
   DurationCode,
   FollowUpAnswer,
@@ -98,6 +99,7 @@ export interface ReportClassificationSection {
   rule_set_version: string;
   rule_validation_status: 'NOT_CLINICALLY_VALIDATED' | 'CLINICALLY_VALIDATED';
   disclaimer: string;
+  care_guidance_plan?: CareGuidancePlan | null;
 }
 
 export interface ReportReviewSection {

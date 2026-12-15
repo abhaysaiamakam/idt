@@ -1,0 +1,552 @@
+{
+  "follow_up_questions": {
+    "fever": [
+      {
+        "question_id": "fever_neck_stiff_or_rash",
+        "en": "Per WHO/NHM fever triage: do you also have neck stiffness, severe headache, or any skin rash?",
+        "kn": "WHO/NHM ಜ್ವರ ತಪಾಸಣೆ: ಜ್ವರದ ಜೊತೆಗೆ ಕುತ್ತಿಗೆ ಗಟ್ಟಿಯಾಗುವುದು, ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ಮೈಮೇಲೆ ದದ್ದು ಇದೆಯೇ?",
+        "hi": "WHO/NHM बुखार जांच: क्या बुखार के साथ गर्दन में अकड़न, तेज सिरदर्द या शरीर पर दाने हैं?"
+      },
+      {
+        "question_id": "fever_chills_rigors",
+        "en": "Does the fever come with shivering/chills (malaria/viral pattern) or difficulty keeping fluids down?",
+        "kn": "ಜ್ವರವು ಚಳಿ/ನಡುಕದೊಂದಿಗೆ ಬರುತ್ತಿದೆಯೇ ಅಥವಾ ನೀರು ಕುಡಿದರೆ ಹೊಟ್ಟೆಯಲ್ಲಿ ನಿಲ್ಲದಂತಾಗುತ್ತಿದೆಯೇ?",
+        "hi": "क्या बुखार ठंड/कंपकंपी के साथ आ रहा है या पानी/तरल पीने में कठिनाई हो रही है?"
+      }
+    ],
+    "cough": [
+      {
+        "question_id": "cough_duration_2wks_tb",
+        "en": "Per NHM respiratory screening: has this cough lasted 2 weeks or more, or with blood in phlegm or night sweats?",
+        "kn": "NHM ಉಸಿರಾಟ ತಪಾಸಣೆ: ಈ ಕೆಮ್ಮು 2 ವಾರ ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲ ಇದೆಯೇ, ಅಥವಾ ಕಫದಲ್ಲಿ ರಕ್ತ/ರಾತ್ರಿ ಬೆವರು ಇದೆಯೇ?",
+        "hi": "NHM श्वसन जांच: क्या यह खांसी 2 सप्ताह या अधिक से है, या बलगम में खून/रात में पसीना आता है?"
+      },
+      {
+        "question_id": "cough_fast_breathing_wheeze",
+        "en": "Do you notice fast breathing, wheezing/whistling sound, or chest pulling in when breathing?",
+        "kn": "ಉಸಿರಾಡುವಾಗ ವೇಗವಾದ ಉಸಿರಾಟ, ಸೀಟಿ ಶಬ್ದ ಅಥವಾ ಎದೆ ಒಳಗೆ ಎಳೆದಂತೆ ಅನಿಸುತ್ತಿದೆಯೇ?",
+        "hi": "क्या सांस लेते समय तेज सांस, सीटी जैसी आवाज या छाती अंदर धंसने जैसा महसूस हो रहा है?"
+      }
+    ],
+    "stomach_pain": [
+      {
+        "question_id": "stomach_dysentery_blood",
+        "en": "Per WHO/NHM abdominal triage: do you have loose watery stools or blood/mucus in your stool?",
+        "kn": "WHO/NHM ಹೊಟ್ಟೆ ತಪಾಸಣೆ: ನಿಮಗೆ ನೀರಿನಂತಹ ಭೇದಿ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ/ಲೋಳೆ ಕಾಣಿಸುತ್ತಿದೆಯೇ?",
+        "hi": "WHO/NHM पेट जांच: क्या आपको पतले दस्त या मल में खून/आंव आ रहा है?"
+      },
+      {
+        "question_id": "stomach_uti_or_fluids",
+        "en": "Do you have burning while passing urine, or are you unable to keep water/food down?",
+        "kn": "ಮೂತ್ರ ವಿಸರ್ಜಿಸುವಾಗ ಉರಿ ಇದೆಯೇ, ಅಥವಾ ನೀರು/ಆಹಾರ ಹೊಟ್ಟೆಯಲ್ಲಿ ನಿಲ್ಲುತ್ತಿಲ್ಲವೇ?",
+        "hi": "क्या पेशाब करते समय जलन हो रही है, या आप पानी/खाना बिल्कुल नहीं पचा पा रहे हैं?"
+      }
+    ],
+    "vomiting": [
+      {
+        "question_id": "vomiting_everything_gds",
+        "en": "WHO Danger Sign check: are you vomiting everything you drink, including small sips of water/ORS?",
+        "kn": "WHO ಅಪಾಯದ ಲಕ್ಷಣ ತಪಾಸಣೆ: ಸ್ವಲ್ಪ ನೀರು ಅಥವಾ ಓಆರ್‌ಎಸ್ ಕುಡಿದರೂ ತಕ್ಷಣ ವಾಂತಿ ಆಗುತ್ತಿದೆಯೇ?",
+        "hi": "WHO खतरे के संकेत जांच: क्या आप थोड़ा पानी या ओआरएस पीने पर भी सब कुछ उल्टी कर रहे हैं?"
+      }
+    ],
+    "headache": [
+      {
+        "question_id": "headache_meningeal_signs",
+        "en": "Per NHM neurological check: is the headache accompanied by fever, neck stiffness, or blurred vision?",
+        "kn": "NHM ನರ ತಪಾಸಣೆ: ತಲೆನೋವಿನ ಜೊತೆಗೆ ಜ್ವರ, ಕುತ್ತಿಗೆ ಗಟ್ಟಿಯಾಗುವುದು ಅಥವಾ ದೃಷ್ಟಿ ಮಂಜಾಗುವುದು ಇದೆಯೇ?",
+        "hi": "NHM जांच: क्या सिरदर्द के साथ बुखार, गर्दन में अकड़न या धुंधला दिखना हो रहा है?"
+      }
+    ],
+    "dizziness": [
+      {
+        "question_id": "dizziness_neuro_or_dehydration",
+        "en": "Do you feel numbness/weakness on one side, or did this start after heavy sweating or skipping meals?",
+        "kn": "ದೇಹದ ಒಂದು ಬದಿಯಲ್ಲಿ ಮರಗಟ್ಟುವಿಕೆ/ದೌರ್ಬಲ್ಯ ಇದೆಯೇ, ಅಥವಾ ಹೆಚ್ಚು ಬೆವರು/ಊಟ ಬಿಟ್ಟ ನಂತರ ಶುರುವಾಯಿತೇ?",
+        "hi": "क्या शरीर के एक तरफ सुन्नपन/कमजोरी है, या यह अधिक पसीने/भोजन छूटने के बाद शुरू हुआ?"
+      }
+    ],
+    "body_pain": [
+      {
+        "question_id": "body_pain_joint_swelling",
+        "en": "Do you have swollen/red joints along with fever, or pain following a fall/injury?",
+        "kn": "ಜ್ವರದೊಂದಿಗೆ ಕೀಲುಗಳಲ್ಲಿ ಊತ/ಕೆಂಪು ಬಣ್ಣ ಇದೆಯೇ, ಅಥವಾ ಬಿದ್ದ/ಪೆಟ್ಟಾದ ನಂತರ ನೋವು ಬಂದಿದೆಯೇ?",
+        "hi": "क्या बुखार के साथ जोड़ों में सूजन/लाली है, या किसी चोट/गिरने के बाद दर्द शुरू हुआ है?"
+      }
+    ],
+    "weakness": [
+      {
+        "question_id": "weakness_anemia_breathless",
+        "en": "Do you feel breathless even on short walking, or notice pale palms/eyelids (anemia check)?",
+        "kn": "ಸ್ವಲ್ಪ ನಡೆದರೂ ಉಸಿರು ಕಟ್ಟುತ್ತದೆಯೇ, ಅಥವಾ ಅಂಗೈ/ಕಣ್ಣುರೆಪ್ಪೆ ಬಿಳುಚಿಕೊಂಡಂತೆ ಕಾಣುತ್ತಿದೆಯೇ?",
+        "hi": "क्या थोड़ा चलने पर ही सांस फूलती है, या हथेली/पलकों में पीलापन (खून की कमी) दिखता है?"
+      }
+    ]
+  },
+  "symptom_guidance": {
+    "fever": {
+      "dos": {
+        "en": [
+          "Rest in a cool, airy room and avoid heavy blankets if you feel hot.",
+          "Use a clean cloth dipped in lukewarm (normal) water to gently sponge your forehead and arms."
+        ],
+        "kn": [
+          "ತಂಪಾದ, ಗಾಳಿಯಾಡುವ ಕೋಣೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಹೆಚ್ಚು ದಪ್ಪ ಹೊದಿಕೆಗಳನ್ನು ತಪ್ಪಿಸಿ.",
+          "ಸ್ವಚ್ಛವಾದ ಬಟ್ಟೆಯನ್ನು ಸಾಮಾನ್ಯ ನೀರಿನಲ್ಲಿ ಅದ್ದಿ ಹಣೆ ಮತ್ತು ಕೈಕಾಲುಗಳನ್ನು ಮೃದುವಾಗಿ ಒರೆಸಿ."
+        ],
+        "hi": [
+          "हवादार और ठंडे कमरे में आराम करें तथा गर्मी लगने पर भारी कंबल न ओढ़ें।",
+          "साफ कपड़े को सामान्य/गुनगुने पानी में भिगोकर माथे और बांहों पर हल्की पट्टी रखें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Drink clean boiled-and-cooled water, ORS, coconut water, or thin buttermilk frequently in small sips.",
+          "Eat warm, easy-to-digest foods like soft rice porridge (kanji/khichdi), dal water, or steamed idli."
+        ],
+        "kn": [
+          "ಕುದಿಸಿ ಆರಿಸಿದ ಶುದ್ಧ ನೀರು, ಓಆರ್‌ಎಸ್, ಎಳನೀರು ಅಥವಾ ತೆಳುವಾದ ಮಜ್ಜಿಗೆಯನ್ನು ಆಗಾಗ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕುಡಿಯಿರಿ.",
+          "ಗಂಜಿ, ಖಿಚಡಿ, ಬೇಳೆ ನೀರು ಅಥವಾ ಇಡ್ಲಿಯಂತಹ ಸುಲಭವಾಗಿ ಜೀರ್ಣವಾಗುವ ಬಿಸಿ ಆಹಾರವನ್ನು ಸೇವಿಸಿ."
+        ],
+        "hi": [
+          "उबालकर ठंडा किया साफ पानी, ओआरएस, नारियल पानी या पतली छाछ थोड़ी-थोड़ी देर में पिएं।",
+          "खिचड़ी, दलिया, दाल का पानी या नरम इडली जैसा हल्का और आसानी से पचने वाला भोजन लें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Avoid strenuous farm or physical work until fever settles; get 7–9 hours of sleep.",
+          "Wash hands with soap before eating and use a separate drinking cup to protect family members."
+        ],
+        "kn": [
+          "ಜ್ವರ ಕಡಿಮೆಯಾಗುವವರೆಗೆ ಭಾರೀ ದೈಹಿಕ ಅಥವಾ ಕೃಷಿ ಕೆಲಸವನ್ನು ತಪ್ಪಿಸಿ; ದಿನಕ್ಕೆ 7–9 ಗಂಟೆ ನಿದ್ರೆ ಮಾಡಿ.",
+          "ಊಟಕ್ಕೆ ಮೊದಲು ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ ಮತ್ತು ಕುಟುಂಬದವರಿಗೆ ಹರಡದಂತೆ ಪ್ರತ್ಯೇಕ ಲೋಟ ಬಳಸಿ."
+        ],
+        "hi": [
+          "बुखार कम होने तक भारी शारीरिक या खेती का काम न करें और 7–9 घंटे की नींद लें।",
+          "खाने से पहले साबुन से हाथ धोएं और परिवार को संक्रमण से बचाने के लिए अलग गिलास इस्तेमाल करें।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Fever lasting more than 3 days, or sudden very high fever with confusion or seizures.",
+          "Skin rash, severe headache with neck stiffness, or inability to keep fluids down."
+        ],
+        "kn": [
+          "3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲ ಜ್ವರ ಮುಂದುವರಿದರೆ ಅಥವಾ ಗೊಂದಲ/ಮೂರ್ಛೆ ಬಂದರೆ.",
+          "ಮೈಮೇಲೆ ದದ್ದು, ಕುತ್ತಿಗೆ ಗಟ್ಟಿಯಾಗುವ ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ನೀರು ಕುಡಿಯಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ."
+        ],
+        "hi": [
+          "3 दिन से अधिक बुखार रहना, या तेज बुखार के साथ भ्रम/दौरे पड़ना।",
+          "शरीर पर दाने, गर्दन अकड़ने के साथ तेज सिरदर्द या पानी बिल्कुल न पच पाना।"
+        ]
+      }
+    },
+    "cough": {
+      "dos": {
+        "en": [
+          "Keep your head slightly elevated with an extra pillow while resting or sleeping.",
+          "Inhale clean warm steam (carefully, away from scalding water) to soothe throat irritation."
+        ],
+        "kn": [
+          "ವಿಶ್ರಾಂತಿ ಅಥವಾ ನಿದ್ರೆ ಮಾಡುವಾಗ ತಲೆಯನ್ನು ಸ್ವಲ್ಪ ಎತ್ತರದಲ್ಲಿ ಇರಿಸಿಕೊಳ್ಳಿ.",
+          "ಗಂಟಲು ಕಿರಿಕಿರಿ ಕಡಿಮೆ ಮಾಡಲು ಸುರಕ್ಷಿತವಾಗಿ ಬಿಸಿ ನೀರಿನ ಆವಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+        ],
+        "hi": [
+          "आराम करते या सोते समय सिर के नीचे एक अतिरिक्त तकिया रखकर सिर थोड़ा ऊंचा रखें।",
+          "गले की खराश कम करने के लिए सुरक्षित दूरी से गर्म पानी की भाप लें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Sip warm water, ginger-tulsi warm water, or clear vegetable/dal soup to keep throat moist.",
+          "Avoid very cold drinks, deep-fried snacks, and smoke/dust exposure."
+        ],
+        "kn": [
+          "ಗಂಟಲು ಒಣಗದಂತೆ ಬಿಸಿ ನೀರು, ಶುಂಠಿ-ತುಳಸಿ ಕಷಾಯ ಅಥವಾ ಬಿಸಿ ಸೂಪ್ ಕುಡಿಯಿರಿ.",
+          "ತಂಪು ಪಾನೀಯಗಳು, ಎಣ್ಣೆಯಲ್ಲಿ ಕರಿದ ತಿಂಡಿ ಮತ್ತು ಹೊಗೆ/ಧೂಳಿನಿಂದ ದೂರವಿರಿ."
+        ],
+        "hi": [
+          "गला नम रखने के लिए गुनगुना पानी, अदरक-तुलसी का काढ़ा या गर्म सूप पिएं।",
+          "ठंडे पेय, अधिक तले-भुने भोजन और धुएं/धूल से बचें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Cover your mouth with a cloth or mask when coughing near children or elders, and wash hands often.",
+          "Avoid firewood smoke indoors; keep windows open for fresh ventilation."
+        ],
+        "kn": [
+          "ಮಕ್ಕಳು ಅಥವಾ ಹಿರಿಯರ ಬಳಿ ಕೆಮ್ಮುವಾಗ ಬಟ್ಟೆ/ಮಾಸ್ಕ್ ಬಳಸಿ ಮತ್ತು ಕೈಗಳನ್ನು ಆಗಾಗ ತೊಳೆಯಿರಿ.",
+          "ಮನೆಯೊಳಗೆ ಒಲೆಯ ಹೊಗೆಯಿಂದ ದೂರವಿರಿ; ಗಾಳಿಗಾಗಿ ಕಿಟಕಿಗಳನ್ನು ತೆರೆದಿಡಿ."
+        ],
+        "hi": [
+          "बच्चों या बुजुर्गों के पास खांसते समय मुंह ढकें/मास्क पहनें और बार-बार हाथ धोएं।",
+          "घर के अंदर चूल्हे के धुएं से बचें और ताजी हवा के लिए खिड़कियां खुली रखें।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Difficulty breathing, fast breathing, chest pain, or bluish lips/nails.",
+          "Coughing up blood or cough lasting more than 2 weeks (needs TB/PHC screening)."
+        ],
+        "kn": [
+          "ಉಸಿರಾಟದ ತೊಂದರೆ, ವೇಗವಾದ ಉಸಿರಾಟ, ಎದೆ ನೋವು ಅಥವಾ ತುಟಿ/ಉಗುರು ನೀಲಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗುವುದು.",
+          "ಕೆಮ್ಮಿನಲ್ಲಿ ರಕ್ತ ಬಂದರೆ ಅಥವಾ 2 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲ ಕೆಮ್ಮು ಇದ್ದರೆ (ಪಿಎಚ್‌ಸಿ ತಪಾಸಣೆ ಅಗತ್ಯ)."
+        ],
+        "hi": [
+          "सांस लेने में कठिनाई, तेज सांस चलना, सीने में दर्द या होंठ/नाखून नीले पड़ना।",
+          "खांसी में खून आना या 2 सप्ताह से अधिक खांसी रहना (पीएचसी जांच जरूरी)।"
+        ]
+      }
+    },
+    "stomach_pain": {
+      "dos": {
+        "en": [
+          "Rest comfortably and avoid lying flat immediately after eating.",
+          "Monitor stool frequency and whether pain moves or worsens."
+        ],
+        "kn": [
+          "ಆರಾಮವಾಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಊಟದ ತಕ್ಷಣವೇ ಮಲಗಬೇಡಿ.",
+          "ಭೇದಿ ಪ್ರಮಾಣ ಮತ್ತು ನೋವು ಹೆಚ್ಚಾಗುತ್ತಿದೆಯೇ ಎಂಬುದನ್ನು ಗಮನಿಸಿ."
+        ],
+        "hi": [
+          "आराम से बैठें या लेटें, और खाना खाने के तुरंत बाद सीधे न लेटें।",
+          "दस्त की संख्या और दर्द के बढ़ने या स्थान बदलने पर ध्यान दें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Eat small, bland meals (soft rice, banana, curd rice, plain dal) instead of one heavy meal.",
+          "Avoid spicy, oily, sour foods, tea/coffee on an empty stomach, and street food. Drink boiled water or ORS if loose stools occur."
+        ],
+        "kn": [
+          "ಒಮ್ಮೆಲೆ ಹೆಚ್ಚು ತಿನ್ನುವ ಬದಲು ಅಲ್ಪ ಪ್ರಮಾಣದ ಸಪ್ಪೆ ಆಹಾರ (ಮೃದು ಅನ್ನ, ಬಾಳೆಹಣ್ಣು, ಮೊಸರನ್ನ) ಸೇವಿಸಿ.",
+          "ಖಾರ, ಎಣ್ಣೆ, ಹುಳಿ ಆಹಾರ ಮತ್ತು ಖಾಲಿ ಹೊಟ್ಟೆಯಲ್ಲಿ ಚಹಾ/ಕಾಫಿ ತಪ್ಪಿಸಿ. ಭೇದಿ ಇದ್ದರೆ ಓಆರ್‌ಎಸ್ ಕುಡಿಯಿರಿ."
+        ],
+        "hi": [
+          "एक साथ भारी भोजन के बजाय थोड़ा-थोड़ा हल्का भोजन (खिचड़ी, केला, दही-चावल) लें।",
+          "मिर्च-मसाले, तला हुआ, खट्टा खाना और खाली पेट चाय/कॉफी न लें। दस्त होने पर ओआरएस पिएं।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Wash hands thoroughly with soap after using the toilet and before cooking or eating.",
+          "Drink only safe, boiled, or filtered water."
+        ],
+        "kn": [
+          "ಶೌಚಾಲಯ ಬಳಸಿದ ನಂತರ ಮತ್ತು ಊಟ/ಅಡುಗೆಗೆ ಮೊದಲು ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ.",
+          "ಕುದಿಸಿದ ಅಥವಾ ಶುದ್ಧೀಕರಿಸಿದ ನೀರನ್ನು ಮಾತ್ರ ಕುಡಿಯಿರಿ."
+        ],
+        "hi": [
+          "शौच के बाद और खाना बनाने या खाने से पहले साबुन से अच्छी तरह हाथ धोएं।",
+          "केवल उबला या साफ छना हुआ पानी ही पिएं।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Severe sharp pain (especially right lower abdomen), rigid/hard belly, or high fever.",
+          "Black/bloody stools, persistent vomiting, or signs of dehydration (very little urine, dry mouth)."
+        ],
+        "kn": [
+          "ತೀವ್ರವಾದ ಚುಚ್ಚುವ ಹೊಟ್ಟೆ ನೋವು, ಹೊಟ್ಟೆ ಗಟ್ಟಿಯಾಗುವುದು ಅಥವಾ ಅಧಿಕ ಜ್ವರ.",
+          "ಕಪ್ಪು/ರಕ್ತಮಿಶ್ರಿತ ಮಲ, ನಿರಂತರ ವಾಂತಿ ಅಥವಾ ನಿರ್ಜಲೀಕರಣದ ಲಕ್ಷಣಗಳು (ಮೂತ್ರ ಕಡಿಮೆಯಾಗುವುದು, ಬಾಯಿ ಒಣಗುವುದು)."
+        ],
+        "hi": [
+          "असहनीय तेज दर्द (विशेषकर दाहिने निचले पेट में), पेट सख्त होना या तेज बुखार।",
+          "काला/खूनी मल, लगातार उल्टी या पानी की कमी (पेशाब बहुत कम आना, मुंह सूखना)।"
+        ]
+      }
+    },
+    "vomiting": {
+      "dos": {
+        "en": [
+          "Wait 15–20 minutes after vomiting before taking 1–2 small sips of ORS or clean water.",
+          "Rest sitting slightly upright rather than lying flat."
+        ],
+        "kn": [
+          "ವಾಂತಿಯಾದ 15–20 ನಿಮಿಷಗಳ ನಂತರ 1–2 ಗುಟುಕು ಓಆರ್‌ಎಸ್ ಅಥವಾ ಶುದ್ಧ ನೀರನ್ನು ನಿಧಾನವಾಗಿ ಕುಡಿಯಿರಿ.",
+          "ಸಮತಟ್ಟಾಗಿ ಮಲಗುವ ಬದಲು ಸ್ವಲ್ಪ ಒರಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ."
+        ],
+        "hi": [
+          "उल्टी के 15–20 मिनट बाद 1–2 घूंट ओआरएस या साफ पानी धीरे-धीरे पिएं।",
+          "सीधे लेटने के बजाय थोड़ा सहारा लेकर बैठकर आराम करें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Prioritize ORS (Oral Rehydration Solution) in small frequent sips every 5–10 minutes.",
+          "Once vomiting settles for 4–6 hours, try plain rice water, toast/biscuit, or banana; avoid milk/greasy food temporarily."
+        ],
+        "kn": [
+          "ಪ್ರತಿ 5–10 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಓಆರ್‌ಎಸ್ ಕುಡಿಯಲು ಆದ್ಯತೆ ನೀಡಿ.",
+          "4–6 ಗಂಟೆ ವಾಂತಿ ನಿಂತ ನಂತರ ಗಂಜಿ, ಬಾಳೆಹಣ್ಣು ಅಥವಾ ಸಾದಾ ಬಿಸ್ಕತ್ತು ಸೇವಿಸಿ; ಹಾಲು ಮತ್ತು ಎಣ್ಣೆ ಆಹಾರವನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ತಪ್ಪಿಸಿ."
+        ],
+        "hi": [
+          "हर 5–10 मिनट में थोड़े-थोड़े घूंट ओआरएस पिएं।",
+          "4–6 घंटे उल्टी रुकने के बाद मांड, केला या सादा बिस्कुट लें; कुछ समय के लिए दूध और चिकना खाना टालें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Avoid heavy exertion and rest in a calm, ventilated space.",
+          "Use clean boiled water and wash hands thoroughly."
+        ],
+        "kn": [
+          "ಭಾರೀ ಕೆಲಸ ತಪ್ಪಿಸಿ ಶಾಂತ ಮತ್ತು ಗಾಳಿಯಾಡುವ ಸ್ಥಳದಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.",
+          "ಕುದಿಸಿದ ಶುದ್ಧ ನೀರು ಬಳಸಿ ಮತ್ತು ಕೈಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿ ತೊಳೆಯಿರಿ."
+        ],
+        "hi": [
+          "भारी काम न करें और हवादार, शांत जगह पर आराम करें।",
+          "उबला हुआ साफ पानी इस्तेमाल करें और हाथ अच्छी तरह धोएं।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Unable to keep any fluids down for more than 12 hours, or vomiting blood/green bile.",
+          "Sunken eyes, extreme weakness, dizziness when standing, or no urine for 8+ hours."
+        ],
+        "kn": [
+          "12 ಗಂಟೆಗಿಂತ ಹೆಚ್ಚು ಕಾಲ ಯಾವುದೇ ದ್ರವ ಹೊಟ್ಟೆಯಲ್ಲಿ ನಿಲ್ಲದಿದ್ದರೆ ಅಥವಾ ವಾಂತಿಯಲ್ಲಿ ರಕ್ತ ಕಂಡರೆ.",
+          "ಕಣ್ಣುಗಳು ಒಳಗೆ ಹೋದಂತೆ ಕಾಣುವುದು, ತೀವ್ರ ನಿಶ್ಯಕ್ತಿ, ಎದ್ದಾಗ ತಲೆ ಸುತ್ತುವುದು ಅಥವಾ 8+ ಗಂಟೆ ಮೂತ್ರ ಬಾರದಿರುವುದು."
+        ],
+        "hi": [
+          "12 घंटे से अधिक समय तक कोई भी तरल न पचना, या उल्टी में खून/हरा पित्त आना।",
+          "आंखें धंसना, अत्यधिक कमजोरी, खड़े होने पर चक्कर या 8+ घंटे तक पेशाब न आना।"
+        ]
+      }
+    },
+    "headache": {
+      "dos": {
+        "en": [
+          "Rest in a quiet, dimly lit room away from bright sun and loud noise.",
+          "Check if you missed a meal or drank very little water today."
+        ],
+        "kn": [
+          "ತೀಕ್ಷ್ಣ ಬಿಸಿಲು ಮತ್ತು ಶಬ್ದದಿಂದ ದೂರವಿರುವ ಶಾಂತ, ಕಡಿಮೆ ಬೆಳಕಿನ ಕೋಣೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.",
+          "ಇಂದು ಊಟ ತಪ್ಪಿಸಿದ್ದೀರಾ ಅಥವಾ ನೀರು ಕಡಿಮೆ ಕುಡಿದಿದ್ದೀರಾ ಎಂಬುದನ್ನು ಗಮನಿಸಿ."
+        ],
+        "hi": [
+          "तेज धूप और शोर से दूर, शांत और कम रोशनी वाले कमरे में आराम करें।",
+          "ध्यान दें कि कहीं आज भोजन छूटा तो नहीं या पानी बहुत कम तो नहीं पिया।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Drink 1–2 glasses of clean water and eat balanced regular meals on time.",
+          "Limit excess tea/coffee and avoid skipping breakfast."
+        ],
+        "kn": [
+          "1–2 ಲೋಟ ಶುದ್ಧ ನೀರು ಕುಡಿಯಿರಿ ಮತ್ತು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಸಮತೋಲಿತ ಆಹಾರ ಸೇವಿಸಿ.",
+          "ಅತಿಯಾದ ಚಹಾ/ಕಾಫಿ ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಬೆಳಗಿನ ಉಪಾಹಾರ ತಪ್ಪಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "1–2 गिलास साफ पानी पिएं और समय पर संतुलित भोजन करें।",
+          "अत्यधिक चाय/कॉफी कम करें और सुबह का नाश्ता न छोड़ें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Ensure 7–8 hours of regular sleep and reduce mobile screen strain.",
+          "Wear a cap/cloth in hot afternoon sun to prevent heat exhaustion."
+        ],
+        "kn": [
+          "7–8 ಗಂಟೆ ನಿಯಮಿತ ನಿದ್ರೆ ಪಡೆಯಿರಿ ಮತ್ತು ಮೊಬೈಲ್ ಪರದೆಯ ಬಳಕೆ ಕಡಿಮೆ ಮಾಡಿ.",
+          "ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲಿನಲ್ಲಿ ಹೊರಗೆ ಹೋಗುವಾಗ ಟೋಪಿ ಅಥವಾ ಬಟ್ಟೆ ಬಳಸಿ."
+        ],
+        "hi": [
+          "रोजाना 7–8 घंटे की नींद लें और मोबाइल स्क्रीन का समय कम करें।",
+          "दोपहर की तेज धूप में बाहर जाते समय सिर पर टोपी या कपड़ा रखें।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Sudden worst-ever headache, fever with stiff neck, blurred vision, or slurred speech.",
+          "Headache after a head injury or accompanied by weakness on one side of the body."
+        ],
+        "kn": [
+          "ಹಠಾತ್ ತೀವ್ರ ತಲೆನೋವು, ಜ್ವರದೊಂದಿಗೆ ಕುತ್ತಿಗೆ ಗಟ್ಟಿಯಾಗುವುದು, ದೃಷ್ಟಿ ಮಂಜಾಗುವುದು ಅಥವಾ ಮಾತು ತೊದಲುವುದು.",
+          "ತಲೆಗೆ ಪೆಟ್ಟಾದ ನಂತರದ ತಲೆನೋವು ಅಥವಾ ದೇಹದ ಒಂದು ಭಾಗದಲ್ಲಿ ದೌರ್ಬಲ್ಯ."
+        ],
+        "hi": [
+          "अचानक बहुत तेज सिरदर्द, बुखार के साथ गर्दन अकड़ना, धुंधला दिखना या बोलने में लड़खड़ाहट।",
+          "सिर में चोट के बाद सिरदर्द या शरीर के एक हिस्से में कमजोरी।"
+        ]
+      }
+    },
+    "dizziness": {
+      "dos": {
+        "en": [
+          "Sit or lie down immediately when you feel dizzy so you do not fall.",
+          "Stand up slowly—first sit on the edge of the bed/chair for 30 seconds before standing."
+        ],
+        "kn": [
+          "ತಲೆ ಸುತ್ತಿದ ತಕ್ಷಣ ಬೀಳದಂತೆ ಕುಳಿತುಕೊಳ್ಳಿ ಅಥವಾ ಮಲಗಿ.",
+          "ನಿಧಾನವಾಗಿ ಎದ್ದೇಳಿ—ನಿಲ್ಲುವ ಮೊದಲು 30 ಸೆಕೆಂಡ್ ಹಾಸಿಗೆ/ಕುರ್ಚಿಯ ಮೇಲೆ ಕುಳಿತುಕೊಳ್ಳಿ."
+        ],
+        "hi": [
+          "चक्कर महसूस होते ही तुरंत बैठ जाएं या लेट जाएं ताकि गिरने का खतरा न रहे।",
+          "धीरे-धीरे उठें—खड़े होने से पहले 30 सेकंड बिस्तर या कुर्सी के किनारे बैठें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Drink water, ORS, or salted lemon water if you have been working in heat or sweating.",
+          "Do not skip meals; include iron-rich foods (green leafy vegetables, jaggery, pulses, ragi)."
+        ],
+        "kn": [
+          "ಬಿಸಿಲಿನಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದರೆ ಅಥವಾ ಬೆವರಿದ್ದರೆ ನೀರು, ಓಆರ್‌ಎಸ್ ಅಥವಾ ನಿಂಬೆ ಶರಬತ್ತು ಕುಡಿಯಿರಿ.",
+          "ಊಟ ತಪ್ಪಿಸಬೇಡಿ; ಹಸಿರು ಸೊಪ್ಪು, ಬೆಲ್ಲ, ಬೇಳೆಕಾಳು ಮತ್ತು ರಾಗಿಯಂತಹ ಕಬ್ಬಿಣಾಂಶವಿರುವ ಆಹಾರ ಸೇವಿಸಿ."
+        ],
+        "hi": [
+          "धूप में काम या पसीने के बाद पानी, ओआरएस या नींबू-नमक पानी पिएं।",
+          "भोजन न छोड़ें; हरी पत्तेदार सब्जियां, गुड़, दालें और रागी जैसे आयरन युक्त आहार लें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Avoid climbing ladders, driving, or operating farm machinery while dizzy.",
+          "Get adequate rest and avoid sudden exposure to midday heat."
+        ],
+        "kn": [
+          "ತಲೆ ಸುತ್ತುವಾಗ ಏಣಿ ಹತ್ತುವುದು, ವಾಹನ ಚಲಾಯಿಸುವುದು ಅಥವಾ ಯಂತ್ರೋಪಕರಣ ಬಳಸುವುದನ್ನು ತಪ್ಪಿಸಿ.",
+          "ಸಾಕಷ್ಟು ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲನ್ನು ತಪ್ಪಿಸಿ."
+        ],
+        "hi": [
+          "चक्कर आने पर सीढ़ी चढ़ना, वाहन चलाना या मशीनरी का उपयोग न करें।",
+          "पर्याप्त आराम करें और तेज दोपहर की धूप से बचें।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Fainting/blackout, chest discomfort, shortness of breath, or numbness/weakness in face or limbs.",
+          "Very fast/irregular heartbeat or persistent dizziness not improving after rest and fluids."
+        ],
+        "kn": [
+          "ಮೂರ್ಛೆ ಹೋಗುವುದು, ಎದೆ ನೋವು, ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ಮುಖ/ಕೈಕಾಲುಗಳಲ್ಲಿ ಮರಗಟ್ಟುವಿಕೆ.",
+          "ಹೃದಯ ಬಡಿತ ಅತಿಯಾಗಿ ವೇಗವಾಗುವುದು ಅಥವಾ ವಿಶ್ರಾಂತಿ ಮತ್ತು ನೀರಿನ ನಂತರವೂ ತಲೆ ಸುತ್ತು ಕಡಿಮೆಯಾಗದಿರುವುದು."
+        ],
+        "hi": [
+          "बेहोशी आना, सीने में दर्द, सांस फूलना या चेहरे/हाथ-पैर में सुन्नपन या कमजोरी।",
+          "दिल की धड़कन बहुत तेज/अनियमित होना या आराम और पानी के बाद भी चक्कर ठीक न होना।"
+        ]
+      }
+    },
+    "body_pain": {
+      "dos": {
+        "en": [
+          "Rest the sore muscles/joints and apply a gentle warm cloth compress if there is stiffness.",
+          "Avoid sudden heavy lifting until pain improves."
+        ],
+        "kn": [
+          "ನೋವಿರುವ ಸ್ನಾಯುಗಳು/ಕೀಲುಗಳಿಗೆ ವಿಶ್ರಾಂತಿ ನೀಡಿ ಮತ್ತು ಬಿಗಿತವಿದ್ದರೆ ಬೆಚ್ಚಗಿನ ಬಟ್ಟೆಯ ಶಾಖ ನೀಡಿ.",
+          "ನೋವು ಕಡಿಮೆಯಾಗುವವರೆಗೆ ಭಾರ ಎತ್ತುವುದನ್ನು ತಪ್ಪಿಸಿ."
+        ],
+        "hi": [
+          "दर्द वाली मांसपेशियों/जोड़ों को आराम दें और अकड़न होने पर हल्की गर्म सिकाई करें।",
+          "दर्द ठीक होने तक भारी सामान उठाने से बचें।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Stay well hydrated and eat protein- and calcium-rich foods (dal, milk/curd, ragi, nuts, eggs if eaten).",
+          "Include seasonal fruits and green vegetables for recovery."
+        ],
+        "kn": [
+          "ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ ಮತ್ತು ಪ್ರೋಟೀನ್ ಹಾಗೂ ಕ್ಯಾಲ್ಸಿಯಂ ಯುಕ್ತ ಆಹಾರ (ಬೇಳೆ, ಹಾಲು/ಮೊಸರು, ರಾಗಿ) ಸೇವಿಸಿ.",
+          "ಚೇತರಿಕೆಗೆ ಹಸಿರು ತರಕಾರಿ ಮತ್ತು ಹಣ್ಣುಗಳನ್ನು ಆಹಾರದಲ್ಲಿ ಸೇರಿಸಿ."
+        ],
+        "hi": [
+          "पर्याप्त पानी पिएं और प्रोटीन व कैल्शियम युक्त भोजन (दाल, दूध/दही, रागी, मूंगफली) लें।",
+          "जल्दी ठीक होने के लिए हरी सब्जियां और मौसमी फल शामिल करें।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Do gentle stretching once acute pain settles; sleep on a supportive flat surface.",
+          "Avoid taking unprescribed painkillers daily without a doctor's advice."
+        ],
+        "kn": [
+          "ತೀವ್ರ ನೋವು ಕಡಿಮೆಯಾದ ನಂತರ ಮೃದುವಾದ ವ್ಯಾಯಾಮ ಮಾಡಿ ಮತ್ತು ಸಮತಟ್ಟಾದ ಹಾಸಿಗೆಯಲ್ಲಿ ನಿದ್ರಿಸಿ.",
+          "ವೈದ್ಯರ ಸಲಹೆಯಿಲ್ಲದೆ ಪ್ರತಿದಿನ ನೋವು ನಿವಾರಕ ಮಾತ್ರೆಗಳನ್ನು ಸೇವಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "तेज दर्द कम होने पर हल्का खिंचाव/स्ट्रेचिंग करें और समतल बिस्तर पर सोएं।",
+          "डॉक्टर की सलाह के बिना रोजाना दर्द की दवाइयां न लें।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "High fever with severe joint swelling/redness, or pain following an accident/fall.",
+          "Chest, jaw, or left-arm pain (requires immediate emergency check)."
+        ],
+        "kn": [
+          "ಕೀಲುಗಳಲ್ಲಿ ತೀವ್ರ ಊತ/ಕೆಂಪು ಬಣ್ಣದೊಂದಿಗೆ ಅಧಿಕ ಜ್ವರ, ಅಥವಾ ಬಿದ್ದ/ಅಪಘಾತದ ನಂತರದ ನೋವು.",
+          "ಎದೆ, ದವಡೆ ಅಥವಾ ಎಡಗೈ ನೋವು (ತಕ್ಷಣ ತುರ್ತು ತಪಾಸಣೆ ಅಗತ್ಯ)."
+        ],
+        "hi": [
+          "तेज बुखार के साथ जोड़ों में सूजन/लाली, या गिरने/चोट के बाद दर्द।",
+          "सीने, जबड़े या बाएं हाथ में दर्द (तुरंत आपातकालीन जांच जरूरी)।"
+        ]
+      }
+    },
+    "weakness": {
+      "dos": {
+        "en": [
+          "Pace your daily activities and take short rest breaks between chores.",
+          "Check if weakness started after fever, poor appetite, or heavy work."
+        ],
+        "kn": [
+          "ದೈನಂದಿನ ಕೆಲಸಗಳನ್ನು ನಿಧಾನವಾಗಿ ಮಾಡಿ ಮತ್ತು ಮಧ್ಯೆ ಸಣ್ಣ ವಿಶ್ರಾಂತಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "ಜ್ವರ, ಹಸಿವು ಕಡಿಮೆಯಾದ ಅಥವಾ ಭಾರೀ ಕೆಲಸದ ನಂತರ ನಿಶ್ಯಕ್ತಿ ಶುರುವಾಯಿತೇ ಎಂದು ಗಮನಿಸಿ."
+        ],
+        "hi": [
+          "रोजमर्रा के काम धीरे-धीरे करें और बीच में थोड़ा आराम लें।",
+          "ध्यान दें कि कमजोरी बुखार, कम खाने या अधिक मेहनत के बाद शुरू हुई है क्या।"
+        ]
+      },
+      "nutrition_hydration": {
+        "en": [
+          "Eat balanced meals with energy and iron/protein: ragi/wheat/rice, dal, chana, groundnuts, jaggery, leafy greens, and milk/buttermilk.",
+          "Drink 8–10 glasses of clean water daily."
+        ],
+        "kn": [
+          "ಶಕ್ತಿ ಮತ್ತು ಕಬ್ಬಿಣಾಂಶಕ್ಕಾಗಿ ರಾಗಿ/ಗೋಧಿ/ಅನ್ನ, ಬೇಳೆ, ಕಡಲೆಕಾಯಿ, ಬೆಲ್ಲ, ಸೊಪ್ಪು ಮತ್ತು ಹಾಲು/ಮಜ್ಜಿಗೆ ಸೇವಿಸಿ.",
+          "ದಿನಕ್ಕೆ 8–10 ಲೋಟ ಶುದ್ಧ ನೀರು ಕುಡಿಯಿರಿ."
+        ],
+        "hi": [
+          "ऊर्जा और आयरन/प्रोटीन के लिए रागी/रोटी/चावल, दाल, चना, मूंगफली, गुड़, हरी साग-सब्जी और दूध/छाछ लें।",
+          "रोजाना 8–10 गिलास साफ पानी पिएं।"
+        ]
+      },
+      "wellness_precautions": {
+        "en": [
+          "Keep a regular sleep schedule (7–8 hours) and get morning sunlight.",
+          "If weakness lasts over a week, ask your PHC for a simple hemoglobin (anemia) or blood sugar check."
+        ],
+        "kn": [
+          "ನಿಯಮಿತ ನಿದ್ರೆ (7–8 ಗಂಟೆ) ಮಾಡಿ ಮತ್ತು ಬೆಳಗಿನ ಬಿಸಿಲಿನಲ್ಲಿ ಸ್ವಲ್ಪ ಹೊತ್ತು ಇರಿ.",
+          "ಒಂದು ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ನಿಶ್ಯಕ್ತಿ ಇದ್ದರೆ ಪಿಎಚ್‌ಸಿಯಲ್ಲಿ ರಕ್ತಹೀನತೆ (ಹಿಮೋಗ್ಲೋಬಿನ್) ಅಥವಾ ಸಕ್ಕರೆ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ."
+        ],
+        "hi": [
+          "नियमित 7–8 घंटे की नींद लें और सुबह की हल्की धूप लें।",
+          "अगर कमजोरी एक सप्ताह से अधिक रहे तो पीएचसी में हीमोग्लोबिन (खून की कमी) या शुगर की जांच कराएं।"
+        ]
+      },
+      "warning_signs": {
+        "en": [
+          "Sudden weakness on one side of the body, trouble speaking, or fainting.",
+          "Severe breathlessness on walking a few steps, or extreme paleness."
+        ],
+        "kn": [
+          "ದೇಹದ ಒಂದು ಬದಿಯಲ್ಲಿ ಹಠಾತ್ ದೌರ್ಬಲ್ಯ, ಮಾತನಾಡಲು ಕಷ್ಟವಾಗುವುದು ಅಥವಾ ಮೂರ್ಛೆ.",
+          "ಕೆಲವು ಹೆಜ್ಜೆ ನಡೆದರೂ ತೀವ್ರ ಉಸಿರು ಕಟ್ಟುವುದು ಅಥವಾ ಅತಿಯಾದ ಬಿಳುಚಿಕೊಳ್ಳುವಿಕೆ."
+        ],
+        "hi": [
+          "शरीर के एक हिस्से में अचानक कमजोरी, बोलने में कठिनाई या बेहोशी।",
+          "कुछ कदम चलने पर ही तेज सांस फूलना या अत्यधिक पीलापन।"
+        ]
+      }
+    }
+  }
+}

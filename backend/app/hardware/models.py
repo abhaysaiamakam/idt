@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 MetricStatus = Literal["valid", "unavailable", "poor_signal", "error"]
 BloodPressureStatus = Literal["not_available", "valid", "unavailable"]
 SignalQuality = Literal["good", "fair", "poor", "unavailable"]
-SensorSource = Literal["simulated", "esp32"]
+SensorSource = Literal["simulated", "esp32", "manual"]
 ConnectionStatus = Literal["connected", "disconnected", "paused"]
 SensorAvailabilityState = Literal["available", "unavailable", "poor_signal", "not_integrated"]
 SimulationScenario = Literal["normal", "poor_signal", "sensor_unavailable", "disconnected"]

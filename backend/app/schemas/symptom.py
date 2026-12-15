@@ -172,6 +172,70 @@ class VitalContextSnapshot(BaseModel):
     notice: str
 
 
+class HealthIndicatorItem(BaseModel):
+    metric: Literal["heart_rate", "spo2", "temperature", "blood_pressure"]
+    label: str
+    value_display: str
+    status: Literal["normal", "elevated", "low", "critical", "unavailable"]
+    threshold_note: str
+    is_simulated: bool = False
+
+
+class CareGuidancePlan(BaseModel):
+    patient_health_summary: str
+    health_indicators: List[HealthIndicatorItem] = Field(default_factory=list)
+    risk_and_urgency_label: str
+    immediate_recommendations: List[str] = Field(default_factory=list)
+    nutrition_and_hydration: List[str] = Field(default_factory=list)
+    wellness_and_precautions: List[str] = Field(default_factory=list)
+    warning_signs: List[str] = Field(default_factory=list)
+    referral_guidance: str
+    follow_up_plan: str
+    questions_for_doctor: List[str] = Field(default_factory=list)
+    spoken_summary: str
+    guidance_source: Literal["ollama_rag", "clinical_kb_fallback"]
+    model_used: Optional[str] = None
+
+
+class DynamicFollowUpQuestion(BaseModel):
+    question_id: str
+    question_text: str
+    target_slot: str
+    answer_type: Literal["options", "number", "text"] = "options"
+    quick_options: List[str] = Field(default_factory=list)
+    option_keys: List[str] = Field(default_factory=list)
+    unit: Optional[str] = None
+    depends_on: Optional[Dict[str, str]] = None
+
+
+class SymptomInterpretRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1, max_length=1000)
+    preferred_language: Literal["en", "kn", "hi"] = "en"
+    already_collected_categories: List[SymptomCategoryCode] = Field(default_factory=list)
+    already_collected_duration: Optional[DurationCode] = None
+    already_collected_severity: Optional[SeverityCode] = None
+    already_collected_progression: Optional[ProgressionCode] = None
+    asked_question_ids: List[str] = Field(default_factory=list)
+    offline_mode: bool = False
+
+
+class SymptomInterpretOut(BaseModel):
+    detected_categories: List[SymptomCategoryCode] = Field(default_factory=list)
+    detected_duration: Optional[DurationCode] = None
+    detected_severity: Optional[SeverityCode] = None
+    detected_progression: Optional[ProgressionCode] = None
+    follow_up_questions: List[DynamicFollowUpQuestion] = Field(default_factory=list)
+    empathetic_ack: str
+    source: Literal["ollama_nlu", "local_nlu_fallback"]
+
+
+class SymptomInterpretEnvelope(BaseModel):
+    status: Literal["success"] = "success"
+    data: SymptomInterpretOut
+
+
 class SymptomAssessmentOut(BaseModel):
     assessment_id: str
     patient_id: str
@@ -199,6 +263,7 @@ class SymptomAssessmentOut(BaseModel):
     ai_assisted: bool
     ai_status: AIProcessingStatus
     ai_extracted: Optional[GeminiExtractionOutput] = None
+    care_guidance_plan: Optional[CareGuidancePlan] = None
 
     offline_completed: bool
     is_simulated_context: bool
@@ -242,6 +307,8 @@ class SymptomStatusOut(BaseModel):
     local_engine_available: bool = True
     gemini_configured: bool
     gemini_model: str
+    ollama_available: bool = False
+    ollama_model: str = ""
     rule_set_version: str
     rule_validation_status: Literal["NOT_CLINICALLY_VALIDATED", "CLINICALLY_VALIDATED"]
     clinician_approved: bool

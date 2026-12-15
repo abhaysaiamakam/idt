@@ -132,6 +132,7 @@ def init_db(target_engine: Engine | None = None) -> None:
     active_engine = target_engine or engine
     import app.models.care_guidance  # noqa: F401
     import app.models.patient  # noqa: F401
+    import app.models.public_health  # noqa: F401
     import app.models.report  # noqa: F401
     import app.models.symptom  # noqa: F401
     import app.models.sync  # noqa: F401
